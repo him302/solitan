@@ -24,6 +24,8 @@ export interface SlotInput {
   }>;
   /** Current server time — slots in the past are unavailable. */
   now: Date;
+  /** Salon timezone offset in minutes (default: +330 = IST for Raipur pilot). */
+  timezoneOffsetMinutes?: number;
 }
 
 export interface Slot {
@@ -33,14 +35,16 @@ export interface Slot {
   reason?: string;
 }
 
-function parseHHmm(hhmm: string, date: string): Date {
+function parseHHmm(hhmm: string, date: string, timezoneOffsetMinutes: number = 330): Date {
   const [h, m] = hhmm.split(':').map(Number);
+  // Midnight UTC for the given date.
   const d = new Date(`${date}T00:00:00.000Z`);
-  // Use local-midnight of the date string and offset by hours/minutes so that
-  // "09:00" always means 09:00 in the slot's calendar day regardless of server TZ.
-  // For V1 we treat all times as UTC (salon timezone = UTC placeholder).
-  d.setUTCHours(h, m, 0, 0);
-  return d;
+  // Calculate local midnight: UTC midnight + timezone offset.
+  // E.g., IST is +330 minutes, so local midnight is UTC 18:30 the previous day.
+  const localMidnightMs = d.getTime() - timezoneOffsetMinutes * 60_000;
+  // Now add the salon's local time to get the slot time in UTC.
+  const slotLocalMinutes = h * 60 + m;
+  return new Date(localMidnightMs + slotLocalMinutes * 60_000);
 }
 
 function countOverlaps(
@@ -63,10 +67,11 @@ export function generateSlots(input: SlotInput): Slot[] {
     date,
     existingAppointments,
     now,
+    timezoneOffsetMinutes = 330, // IST +5:30 = 330 minutes
   } = input;
 
-  const open = parseHHmm(openTime, date);
-  const close = parseHHmm(closeTime, date);
+  const open = parseHHmm(openTime, date, timezoneOffsetMinutes);
+  const close = parseHHmm(closeTime, date, timezoneOffsetMinutes);
   const stepMs = serviceDurationMinutes * 60_000;
 
   if (open >= close || stepMs <= 0 || activeChairs <= 0) return [];

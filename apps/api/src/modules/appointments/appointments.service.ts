@@ -141,6 +141,10 @@ export class AppointmentsService {
     if (!hours) return []; // salon closed on this weekday
     if (chairs === 0) return [];
 
+    // NOTE: Raipur pilot uses India Standard Time (IST = UTC+5:30 = 330 minutes).
+    // Multi-timezone support should use salon.timezone or derive from salon.city in Phase 2.
+    const timezoneOffsetMinutes = 330; // IST
+
     return generateSlots({
       openTime: hours.openTime,
       closeTime: hours.closeTime,
@@ -152,6 +156,7 @@ export class AppointmentsService {
         durationMinutes: a.durationMinutes ?? a.service.estimatedMinutes,
       })),
       now: new Date(),
+      timezoneOffsetMinutes,
     });
   }
 
