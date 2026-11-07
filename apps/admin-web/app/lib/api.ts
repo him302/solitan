@@ -3,8 +3,10 @@ import { authClient } from './authClient';
 
 const tokens: TokenStore = {
   getAccessToken: async () => authClient.getAccessToken(),
-  getRefreshToken: async () => null, // refresh via httpOnly cookie is a future phase
+  getRefreshToken: async () => null, // refresh via httpOnly cookie in /api/auth/refresh
   setTokens: async (accessToken: string) => {
+    // When backend returns tokens on login, store the access token with expiry info
+    // (expiryTime is not provided by api-client, so we'll get it from authClient)
     authClient.setSession(accessToken, authClient.getUser()!);
   },
   clear: async () => authClient.clear(),

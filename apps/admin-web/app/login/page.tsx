@@ -25,7 +25,16 @@ export default function LoginPage() {
     try {
       const tokens = await api.auth.login(email, password);
       const user = await api.auth.me();
-      authClient.setSession(tokens.accessToken, user);
+
+      // Store the refresh token as an httpOnly cookie on the server side
+      await fetch('/api/auth/set-cookie', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refreshToken: tokens.refreshToken }),
+      });
+
+      // Store access token in memory and set expiry
+      await authClient.setSession(tokens.accessToken, user, tokens.expiresInSeconds);
       router.push('/dashboard');
     } catch {
       setError('Invalid email or password.');
