@@ -2,11 +2,14 @@ import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { AppConfigService } from '../config/app-config.service';
+import { RedisModule } from '../realtime/redis.module';
+import { RedisService } from '../realtime/redis.service';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { PasswordService } from './password/password.service';
 import { OtpService } from './otp/otp.service';
 import { OTP_STORE, InMemoryOtpStore } from './otp/otp-store';
+import { RedisOtpStore } from './otp/redis-otp-store';
 import { OTP_PROVIDER, DevOtpProvider } from './otp/otp-provider';
 import { TokenService } from './tokens/token.service';
 import {
@@ -22,8 +25,9 @@ import { SalonScopeGuard } from './guards/salon-scope.guard';
 /**
  * Authentication + authorization foundation.
  *
- * Dev seams (swap in later phases): OTP storage is in-memory (Redis in production),
- * the OTP provider is the dev stub (SMS provider later). Throttling uses the default
+ * OTP storage is automatically upgraded to Redis when available (multi-instance,
+ * TTL-backed, survives restarts). Falls back to in-memory for development without Redis.
+ * OTP provider is the dev stub (SMS provider later). Throttling uses the default
  * in-memory store (foundation for login + OTP abuse protection).
  */
 @Module({
@@ -36,6 +40,7 @@ import { SalonScopeGuard } from './guards/salon-scope.guard';
       }),
     }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 20 }]),
+    RedisModule,
   ],
   controllers: [AuthController],
   providers: [
@@ -43,7 +48,16 @@ import { SalonScopeGuard } from './guards/salon-scope.guard';
     PasswordService,
     OtpService,
     TokenService,
-    { provide: OTP_STORE, useClass: InMemoryOtpStore },
+    RedisOtpStore,
+    InMemoryOtpStore,
+    {
+      provide: OTP_STORE,
+      useFactory: (redis: RedisService, memory: InMemoryOtpStore, redisStore: RedisOtpStore) => {
+        // Use Redis OTP store if Redis is configured, otherwise fall back to in-memory.
+        return redis.getClient() ? redisStore : memory;
+      },
+      inject: [RedisService, InMemoryOtpStore, RedisOtpStore],
+    },
     { provide: OTP_PROVIDER, useClass: DevOtpProvider },
     { provide: REFRESH_TOKEN_REPOSITORY, useClass: PrismaRefreshTokenRepository },
     { provide: SALON_MEMBERSHIP, useClass: PrismaSalonMembershipChecker },
