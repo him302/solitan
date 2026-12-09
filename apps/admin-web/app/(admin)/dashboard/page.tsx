@@ -158,7 +158,7 @@ export default function DashboardPage() {
         <div className="hero__art" aria-hidden>
           <span className="hero__art-card hero__art-card--a" />
           <span className="hero__art-card hero__art-card--b" />
-          <Puff state="greeting" size={124} decorative />
+          <Puff state="welcome" size={124} decorative />
         </div>
       </section>
 
@@ -311,7 +311,7 @@ export default function DashboardPage() {
             <ListArea
               query={pending}
               isEmpty={(d) => d.items.length === 0}
-              empty={<EmptyState compact mascot="success" title="All caught up" body="No salons are waiting for approval." />}
+              empty={<EmptyState compact mascot="happy" title="All caught up" body="No salons are waiting for approval." />}
             >
               {(d) => (
                 <ul className="feed">

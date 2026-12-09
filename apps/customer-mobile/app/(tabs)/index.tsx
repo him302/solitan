@@ -17,6 +17,8 @@ import { useDiscovery } from '../../src/hooks/useDiscovery';
 import { useLocation } from '../../src/hooks/useLocation';
 import { useAppStore } from '../../src/stores/appStore';
 import { formatDistanceMeters } from '../../src/services/location.service';
+import { PuffMascot, PUFF_MESSAGES, usePuffMessage } from '@soliton/ui';
+import { ApiError } from '@soliton/api-client';
 
 const MAROON = '#A50000';
 const BG = '#FAFAFA';
@@ -182,7 +184,8 @@ export default function DiscoverScreen() {
     limit: 30,
   }), [query, location]);
 
-  const { data, isLoading, isError, refetch } = useDiscovery(filters);
+  const { data, isLoading, isError, error, refetch } = useDiscovery(filters);
+  const offline = error instanceof ApiError && error.status === 0;
   const salons = data?.items ?? [];
 
   const availableNow = useMemo(
@@ -203,6 +206,8 @@ export default function DiscoverScreen() {
   );
 
   const showLoading = isLoading || locLoading;
+  // Puff greets once per session (policy-limited, dismissible); never while loading/erroring.
+  const welcome = usePuffMessage(!showLoading && !isError ? 'customer.welcome' : null);
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -225,6 +230,18 @@ export default function DiscoverScreen() {
                 </Text>
               </View>
             </View>
+
+            {welcome.message && (
+              <View style={styles.puffRow}>
+                <PuffMascot
+                  state={welcome.message.state}
+                  size={64}
+                  layout="row"
+                  message={welcome.message.text}
+                  onDismissMessage={welcome.dismiss}
+                />
+              </View>
+            )}
 
             {/* Search */}
             <View style={styles.searchRow}>
@@ -290,14 +307,17 @@ export default function DiscoverScreen() {
         ListEmptyComponent={
           showLoading ? (
             <View style={styles.emptyState}>
-              <ActivityIndicator size="large" color={MAROON} />
-              <Text style={styles.emptyBody}>Finding salons…</Text>
+              <PuffMascot state="searching" size="medium" />
+              <Text style={styles.emptyBody}>{PUFF_MESSAGES['customer.searching'].text}</Text>
+              <ActivityIndicator size="small" color={MAROON} />
             </View>
           ) : isError ? (
             <View style={styles.emptyState}>
-              <Text style={styles.emptyIcon}>⚠️</Text>
-              <Text style={styles.emptyTitle}>Couldn't load salons</Text>
-              <Text style={styles.emptyBody}>Check your connection and try again.</Text>
+              <PuffMascot state={offline ? 'offline' : 'error'} size="medium" />
+              <Text style={styles.emptyTitle}>{offline ? "You're offline" : "Couldn't load salons"}</Text>
+              <Text style={styles.emptyBody}>
+                {PUFF_MESSAGES[offline ? 'customer.offline' : 'customer.error'].text}
+              </Text>
               <Pressable
                 onPress={() => void refetch()}
                 style={styles.retryBtn}
@@ -308,9 +328,9 @@ export default function DiscoverScreen() {
             </View>
           ) : (
             <View style={styles.emptyState}>
-              <Text style={styles.emptyIcon}>🔍</Text>
+              <PuffMascot state="confused" size="medium" />
               <Text style={styles.emptyTitle}>No salons found</Text>
-              <Text style={styles.emptyBody}>Try a different search or check back later.</Text>
+              <Text style={styles.emptyBody}>{PUFF_MESSAGES['customer.no_results'].text}</Text>
             </View>
           )
         }
@@ -323,6 +343,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: BG,
+  },
+  puffRow: {
+    paddingHorizontal: 20,
+    marginBottom: 12,
   },
   listContent: {
     paddingBottom: 100,

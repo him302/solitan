@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Alert, Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useTheme, Card, LoadingState, ErrorState } from '@soliton/ui';
+import { useTheme, Card, LoadingState, ErrorState, PuffMascot, usePuffMessage } from '@soliton/ui';
+import { queuePuff } from '../../src/utils/queuePuff';
 import type { QueueEntryDto, SalonAnnouncementDto } from '@soliton/api-contract';
 import { useBooking, useCancelBooking, BOOKINGS_KEY } from '../../src/hooks/useBookings';
 import { useEntryRealtime } from '../../src/hooks/useEntryRealtime';
@@ -165,6 +166,15 @@ export default function QueueTrackScreen() {
   const { location } = useLocation();
   const { data: salonDetail } = useSalonDetail(entry?.salonId ?? '', location ?? undefined);
 
+  // Puff reacts to the server's entry only. The previous position is the last value the
+  // server reported, so "moving up" never fires from a client-side guess.
+  const lastAhead = useRef<number | null>(null);
+  const puff = entry ? queuePuff(entry, lastAhead.current) : null;
+  useEffect(() => {
+    if (entry?.status === 'waiting') lastAhead.current = entry.queuePositionAhead;
+  }, [entry?.status, entry?.queuePositionAhead]);
+  const puffLine = usePuffMessage(puff?.event ?? null);
+
   if (isLoading && !entry) return <LoadingState label="Loading…" />;
   if ((isError && !entry) || (!isLoading && !entry)) {
     return (
@@ -253,6 +263,16 @@ export default function QueueTrackScreen() {
             <View style={{ alignSelf: 'flex-start', backgroundColor: statusBg(b.status, theme.colors), borderRadius: theme.radius.pill, paddingHorizontal: theme.spacing.s4, paddingVertical: theme.spacing.s2 }}>
               <Text style={{ color: '#FFFFFF', fontWeight: '600', fontSize: theme.type.label.size }}>{statusLabel}</Text>
             </View>
+
+            {puff && (
+              <PuffMascot
+                state={puffLine.message?.state ?? puff.state}
+                size={72}
+                layout="row"
+                message={puffLine.message?.text}
+                onDismissMessage={puffLine.dismiss}
+              />
+            )}
 
             {/* Token hero */}
             <Card style={{ alignItems: 'center' }}>

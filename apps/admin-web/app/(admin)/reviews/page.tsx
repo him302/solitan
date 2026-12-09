@@ -161,7 +161,7 @@ export default function ReviewsPage() {
       ) : visible.length === 0 ? (
         <Card>
           <EmptyState
-            mascot={term || filter !== 'all' ? 'searching' : 'success'}
+            mascot={term || filter !== 'all' ? 'searching' : 'happy'}
             title={term || filter !== 'all' ? 'No reviews match' : 'No reviews yet'}
             body={term || filter !== 'all' ? 'Try another filter or search.' : 'Customer reviews will appear here for moderation.'}
           />

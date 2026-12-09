@@ -1,7 +1,17 @@
 import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { useTheme, Card, Status, LoadingState, ErrorState, Button } from '@soliton/ui';
+import {
+  useTheme,
+  Card,
+  Status,
+  LoadingState,
+  ErrorState,
+  Button,
+  PuffMascot,
+  ownerGreeting,
+  usePuffMessage,
+} from '@soliton/ui';
 import { useMySalon } from '../../src/hooks/useMySalon';
 import { useSalonOverview } from '../../src/hooks/useReporting';
 import { useSetOwnShift } from '../../src/hooks/useStaff';
@@ -21,6 +31,10 @@ export default function DashboardScreen() {
   // Salon-wide takings and ratings are owner information. Passing null for staff also
   // avoids firing a request the server would refuse.
   const { data: overview } = useSalonOverview(isOwner ? salon?.id ?? null : null, 'today');
+
+  // Puff: a once-per-session greeting, or a sleepy note when the salon's hours say closed.
+  const closed = salon?.openState === 'closed';
+  const puffLine = usePuffMessage(salon ? (closed ? 'owner.salon_closed' : 'owner.dashboard_welcome') : null);
 
   if (isLoading) return <LoadingState label="Loading…" />;
   if (isError || !salon) {
@@ -52,6 +66,18 @@ export default function DashboardScreen() {
         >
           Welcome, {user?.name ?? salon.name}
         </Text>
+
+        {puffLine.message && (
+          <PuffMascot
+            state={puffLine.message.state}
+            size={72}
+            layout="row"
+            message={
+              puffLine.message.state === 'welcome' ? ownerGreeting(new Date().getHours()) : puffLine.message.text
+            }
+            onDismissMessage={puffLine.dismiss}
+          />
+        )}
 
         <Card>
           <Text

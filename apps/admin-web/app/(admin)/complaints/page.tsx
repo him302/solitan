@@ -182,7 +182,7 @@ function Complaints() {
       ) : visible.length === 0 ? (
         <Card>
           <EmptyState
-            mascot={term || filter !== 'all' ? 'searching' : 'success'}
+            mascot={term || filter !== 'all' ? 'searching' : 'happy'}
             title={term || filter !== 'all' ? 'No complaints match' : 'No complaints'}
             body={term || filter !== 'all' ? 'Try another filter or search.' : 'Customers have not filed any complaints.'}
           />

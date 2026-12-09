@@ -7,20 +7,42 @@ export { ThemeProvider, useTheme, type ThemeProviderProps } from './theme/ThemeP
 // Hooks
 export { useReducedMotion } from './hooks/useReducedMotion';
 
-// Mascot (architecture re-exported from @soliton/mascot; component from here)
+// Mascot: Puff (state model, art and copy from @soliton/mascot; RN renderer here)
 export {
   MASCOT_STATES,
   MASCOT_SIGNALS,
+  PUFF_STATES,
+  PUFF_MESSAGES,
+  PUFF_PALETTE,
   mascotLabel,
   mascotStateForSignal,
   resolveMascotView,
   toMascotState,
+  toPuffState,
   isMascotState,
+  ownerGreeting,
   type MascotState,
   type MascotSignal,
   type MascotView,
+  type PuffState,
+  type PuffEvent,
 } from '@soliton/mascot';
-export { Mascot, type MascotProps } from './mascot/Mascot';
+export {
+  PuffMascot,
+  PuffMessage,
+  PUFF_SIZES,
+  Mascot,
+  type PuffMascotProps,
+  type PuffMessageProps,
+  type PuffSize,
+  type MascotProps,
+} from './mascot/Mascot';
+export { isPuffVectorAvailable } from './mascot/PuffArt';
+export {
+  usePuffMessage,
+  resetPuffMessageSession,
+  type PuffMessageHandle,
+} from './mascot/usePuffMessage';
 
 // Buttons
 export {

@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useTheme, Card, Status, LoadingState, ErrorState } from '@soliton/ui';
+import { useTheme, Card, Status, LoadingState, ErrorState, PuffMascot, PUFF_MESSAGES } from '@soliton/ui';
 import type { EntryState, StaffEntryRow } from '@soliton/api-contract';
 import { useMySalon } from '../../src/hooks/useMySalon';
 import {
@@ -520,8 +520,9 @@ export default function QueueScreen() {
         <View style={{ gap: theme.spacing.s2 }}>
           <Text style={{ fontSize: theme.type.section.size, fontWeight: theme.type.section.weight, color: theme.colors.ink }}>Waiting</Text>
           {waiting.length === 0 ? (
-            <Card>
-              <Text style={{ color: theme.colors.inkSoft, textAlign: 'center' }}>Queue is empty</Text>
+            <Card style={{ alignItems: 'center' }}>
+              <PuffMascot state="happy" size={72} />
+              <Text style={{ color: theme.colors.ink, textAlign: 'center' }}>{PUFF_MESSAGES['owner.queue_empty'].text}</Text>
               <Text style={{ color: theme.colors.inkSoft, fontSize: theme.type.caption.size, textAlign: 'center', marginTop: theme.spacing.s1 }}>
                 Customers will appear here when they join.
               </Text>

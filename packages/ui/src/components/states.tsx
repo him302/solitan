@@ -1,7 +1,7 @@
 import { ActivityIndicator, Text, View } from 'react-native';
 import type { ReactNode } from 'react';
 import { useTheme } from '../theme/ThemeProvider';
-import { Mascot } from '../mascot/Mascot';
+import { PuffMascot } from '../mascot/Mascot';
 import type { MascotState } from '@soliton/mascot';
 import { Button } from './button/Button';
 
@@ -25,7 +25,7 @@ function Centered({ title, body, mascotState, children }: CenteredProps) {
         backgroundColor: theme.colors.bg,
       }}
     >
-      {mascotState ? <Mascot state={mascotState} /> : null}
+      {mascotState ? <PuffMascot state={mascotState} size="medium" /> : null}
       <Text
         style={{
           fontSize: theme.type.section.size,

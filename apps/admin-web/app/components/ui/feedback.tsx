@@ -58,7 +58,7 @@ export function ErrorState({
 }) {
   return (
     <div className={`state state--error${compact ? ' state--compact' : ''}`} role="alert">
-      <Icon name="alert" size={28} />
+      {compact ? <Icon name="alert" size={28} /> : <Puff state="error" size={88} decorative />}
       <p className="state__title">{title}</p>
       <p className="state__body">{message}</p>
       {onRetry ? (
@@ -412,10 +412,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div className="toast-region" role="status" aria-live="polite" aria-relevant="additions">
         {items.map((t) => (
           <div key={t.id} className={`toast toast--${t.tone}`}>
-            <Icon
-              name={t.tone === 'success' ? 'check' : t.tone === 'error' ? 'alert' : 'info'}
-              size={20}
-            />
+            {t.tone === 'success' ? (
+              <Puff state="happy" size={32} decorative />
+            ) : (
+              <Icon name={t.tone === 'error' ? 'alert' : 'info'} size={20} />
+            )}
             <p className="toast__msg">{t.message}</p>
             <Button
               variant="ghost"

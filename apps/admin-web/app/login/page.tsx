@@ -57,7 +57,7 @@ export default function LoginPage() {
       <main className="login">
         <section className="login__art" aria-label="About Soliton Admin">
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <Puff state="greeting" size={72} />
+            <Puff state="welcome" size={72} />
             <div>
               <p className="brand__name" style={{ fontSize: 22 }}>
                 Soliton

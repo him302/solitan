@@ -2,7 +2,7 @@ import type { MascotView } from './states';
 
 /**
  * Runtime/rendering seam. A platform renderer turns a {@link MascotView} into output
- * (the RN placeholder today; Rive or Lottie later). Consuming apps depend on this
+ * (DOM SVG on the web, react-native-svg on mobile; a Rive file could replace either later). Consuming apps depend on this
  * contract and the view model only — never on the animation implementation.
  */
 export interface MascotRenderProps {
