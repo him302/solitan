@@ -14,7 +14,12 @@
       "types": "./dist/css.d.ts",
       "default": "./dist/css.js"
     },
-    "./tokens.css": "./dist/tokens.css"
+    "./admin": {
+      "types": "./dist/admin.d.ts",
+      "default": "./dist/admin.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./admin.css": "./dist/admin.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/build-css.mjs",

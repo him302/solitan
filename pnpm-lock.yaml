@@ -39,6 +39,9 @@ importers:
       '@soliton/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
+      '@soliton/mascot':
+        specifier: workspace:*
+        version: link:../../packages/mascot
       '@tanstack/react-query':
         specifier: ^5.59.0
         version: 5.104.1(react@19.3.0)

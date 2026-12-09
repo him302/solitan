@@ -199,3 +199,6 @@ export function contrastRatio(a: string, b: string): number {
   const [light, dark] = la > lb ? [la, lb] : [lb, la];
   return (light + 0.05) / (dark + 0.05);
 }
+
+// Admin console palette + scales (dark "Calm Momentum" variant for the web admin).
+export * from './admin';

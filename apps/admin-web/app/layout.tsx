@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Providers } from './providers';
-import '@soliton/design-tokens/tokens.css';
+import '@soliton/design-tokens/admin.css';
 import './globals.css';
+import './styles/components.css';
+import './styles/shell.css';
+import './styles/pages.css';
 
 export const metadata: Metadata = {
   title: 'Soliton Admin',

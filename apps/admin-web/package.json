@@ -14,6 +14,7 @@
     "@soliton/api-client": "workspace:*",
     "@soliton/api-contract": "workspace:*",
     "@soliton/design-tokens": "workspace:*",
+    "@soliton/mascot": "workspace:*",
     "@tanstack/react-query": "^5.59.0",
     "next": "15.5.28",
     "react": "19.3.0",

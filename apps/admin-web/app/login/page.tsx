@@ -2,24 +2,28 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { ApiError } from '@soliton/api-client';
 import { api } from '../lib/api';
 import { authClient } from '../lib/authClient';
+import { Button, InlineAlert } from '../components/ui/primitives';
+import { Puff } from '../components/ui/Puff';
 
 /**
  * Admin login screen. Authenticates via the API and stores the session in memory.
  * Only admin-role users should access this; the backend enforces role checks on
- * protected endpoints.
+ * protected endpoints. (Auth flow unchanged by the Calm Momentum redesign.)
  */
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !password) return;
+    if (loading || !email || !password) return;
     setError('');
     setLoading(true);
     try {
@@ -36,50 +40,116 @@ export default function LoginPage() {
       // Store access token in memory and set expiry
       await authClient.setSession(tokens.accessToken, user, tokens.expiresInSeconds);
       router.push('/dashboard');
-    } catch {
-      setError('Invalid email or password.');
-    } finally {
+    } catch (err) {
+      setError(
+        err instanceof ApiError && err.status === 0
+          ? 'Could not reach the Soliton API. Check that it is running, then try again.'
+          : err instanceof ApiError && err.status === 429
+            ? 'Too many sign-in attempts. Please wait a minute and try again.'
+            : 'Invalid email or password.',
+      );
       setLoading(false);
     }
   };
 
   return (
-    <main style={{ maxWidth: 360, margin: '96px auto', padding: 24 }}>
-      <h1 style={{ marginBottom: 8 }}>Soliton Admin</h1>
-      <p style={{ color: 'var(--color-ink-soft)', marginTop: 0 }}>Platform management</p>
+    <div className="center-page">
+      <main className="login">
+        <section className="login__art" aria-label="About Soliton Admin">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <Puff state="greeting" size={72} />
+            <div>
+              <p className="brand__name" style={{ fontSize: 22 }}>
+                Soliton
+              </p>
+              <p className="brand__sub">Admin console</p>
+            </div>
+          </div>
+          <div className="login__stack" aria-hidden>
+            <div className="login__stack-card">Approve new salons</div>
+            <div className="login__stack-card">Keep reviews fair and kind</div>
+            <div className="login__stack-card">Resolve customer complaints</div>
+          </div>
+          <p style={{ color: 'var(--sl-color-ink)', opacity: 0.88, maxWidth: '36ch' }}>
+            A calm place to keep neighbourhood salons moving.
+          </p>
+        </section>
 
-      <form
-        onSubmit={handleSubmit}
-        style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 24 }}
-      >
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          aria-label="Email"
-          required
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          aria-label="Password"
-          required
-        />
-        {error && <p style={{ color: 'var(--color-danger, #B32430)', margin: 0 }}>{error}</p>}
-        <button type="submit" disabled={loading}>
-          {loading ? 'Signing in…' : 'Sign in'}
-        </button>
-      </form>
+        <section className="login__form" aria-labelledby="login-title">
+          <div>
+            <h1 id="login-title">Welcome back</h1>
+            <p style={{ color: 'var(--sl-color-ink-muted)', marginTop: 6 }}>
+              Sign in with your platform admin account.
+            </p>
+          </div>
 
-      {/* Local-development hint only; Next.js strips this from production builds. */}
-      {process.env.NODE_ENV !== 'production' && (
-        <p style={{ color: 'var(--color-ink-soft)', fontSize: 13, marginTop: 16 }}>
-          Dev credentials: admin@soliton.local / Passw0rd!dev
-        </p>
-      )}
-    </main>
+          <form
+            onSubmit={handleSubmit}
+            noValidate={false}
+            style={{ display: 'flex', flexDirection: 'column', gap: 16 }}
+          >
+            <div className="field">
+              <label className="field__label" htmlFor="email">
+                Email
+              </label>
+              <input
+                id="email"
+                className="input"
+                type="email"
+                autoComplete="username"
+                inputMode="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? 'login-error' : undefined}
+              />
+            </div>
+            <div className="field">
+              <label className="field__label" htmlFor="password">
+                Password
+              </label>
+              <div className="pw-wrap">
+                <input
+                  id="password"
+                  className="input"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={error ? 'login-error' : undefined}
+                />
+                <Button
+                  variant="ghost"
+                  iconOnly
+                  icon={showPassword ? 'eyeOff' : 'eye'}
+                  className="pw-toggle"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-pressed={showPassword}
+                  onClick={() => setShowPassword((s) => !s)}
+                />
+              </div>
+            </div>
+
+            {error ? (
+              <div id="login-error">
+                <InlineAlert tone="danger">{error}</InlineAlert>
+              </div>
+            ) : null}
+
+            <Button type="submit" variant="primary" block loading={loading}>
+              {loading ? 'Signing in…' : 'Sign in'}
+            </Button>
+          </form>
+
+          {/* Local-development hint only; Next.js strips this from production builds. */}
+          {process.env.NODE_ENV !== 'production' && (
+            <p className="dev-hint">Dev credentials: admin@soliton.local / Passw0rd!dev</p>
+          )}
+        </section>
+      </main>
+    </div>
   );
 }
