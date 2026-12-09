@@ -18,6 +18,7 @@ import {
   leaveByTime,
   type TravelMode,
 } from '../../src/services/location.service';
+import { P } from '../../src/theme/palette';
 
 function fmtTime(iso: string | null | undefined): string {
   if (!iso) return '—';
@@ -261,7 +262,7 @@ export default function QueueTrackScreen() {
           <>
             {/* Status badge */}
             <View style={{ alignSelf: 'flex-start', backgroundColor: statusBg(b.status, theme.colors), borderRadius: theme.radius.pill, paddingHorizontal: theme.spacing.s4, paddingVertical: theme.spacing.s2 }}>
-              <Text style={{ color: '#FFFFFF', fontWeight: '600', fontSize: theme.type.label.size }}>{statusLabel}</Text>
+              <Text style={{ color: P.onAccent, fontWeight: '600', fontSize: theme.type.label.size }}>{statusLabel}</Text>
             </View>
 
             {puff && (
@@ -295,8 +296,8 @@ export default function QueueTrackScreen() {
               )}
               {/* Late report indicator */}
               {b.lateMinutes != null && !b.lateAction && (
-                <View style={{ marginTop: 8, backgroundColor: '#FFF3E0', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 4 }}>
-                  <Text style={{ color: '#E65100', fontSize: 13, fontWeight: '600' }}>
+                <View style={{ marginTop: 8, backgroundColor: P.warningSoft, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 4 }}>
+                  <Text style={{ color: P.warning, fontSize: 13, fontWeight: '600' }}>
                     ⏳ Late report sent ({b.lateMinutes} min) — waiting for salon response
                   </Text>
                 </View>
@@ -309,8 +310,8 @@ export default function QueueTrackScreen() {
                 </View>
               )}
               {b.lateAction === 'moved' && (
-                <View style={{ marginTop: 8, backgroundColor: '#FFF3E0', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 4 }}>
-                  <Text style={{ color: '#E65100', fontSize: 13, fontWeight: '600' }}>
+                <View style={{ marginTop: 8, backgroundColor: P.warningSoft, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 4 }}>
+                  <Text style={{ color: P.warning, fontSize: 13, fontWeight: '600' }}>
                     ℹ️ Your position was moved back — check your new slot
                   </Text>
                 </View>
@@ -411,7 +412,7 @@ export default function QueueTrackScreen() {
                     accessibilityRole="button"
                     style={{ backgroundColor: theme.colors.success, borderRadius: theme.radius.button, paddingVertical: theme.spacing.s3, alignItems: 'center', opacity: markArrived.isPending ? 0.5 : 1 }}
                   >
-                    <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: theme.type.button.size }}>
+                    <Text style={{ color: P.onAccent, fontWeight: '700', fontSize: theme.type.button.size }}>
                       📍 I Have Arrived
                     </Text>
                   </Pressable>
@@ -422,9 +423,9 @@ export default function QueueTrackScreen() {
                   <Pressable
                     onPress={() => setShowLate(true)}
                     accessibilityRole="button"
-                    style={{ borderWidth: 1.5, borderColor: '#E65100', borderRadius: theme.radius.button, paddingVertical: theme.spacing.s3, alignItems: 'center' }}
+                    style={{ borderWidth: 1.5, borderColor: P.warning, borderRadius: theme.radius.button, paddingVertical: theme.spacing.s3, alignItems: 'center' }}
                   >
-                    <Text style={{ color: '#E65100', fontWeight: '600', fontSize: theme.type.button.size }}>
+                    <Text style={{ color: P.warning, fontWeight: '600', fontSize: theme.type.button.size }}>
                       ⏳ I'm Running Late
                     </Text>
                   </Pressable>

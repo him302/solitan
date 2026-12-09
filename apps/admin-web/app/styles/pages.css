@@ -18,7 +18,7 @@
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: var(--sl-color-mint);
+  color: var(--sl-color-lavender);
 }
 
 .page-head__title {
@@ -130,7 +130,7 @@
   height: 280px;
   right: -60px;
   top: -120px;
-  background: color-mix(in srgb, var(--sl-color-teal) 22%, transparent);
+  background: color-mix(in srgb, var(--sl-color-brand) 22%, transparent);
 }
 
 .hero::after {
@@ -239,7 +239,7 @@
   height: 40px;
   flex: none;
   border-radius: var(--sl-radius-sm);
-  background: var(--sl-color-mint);
+  background: var(--sl-color-lavender);
   color: var(--sl-color-ink-on-pastel);
 }
 
@@ -289,7 +289,7 @@
   flex: none;
   border-radius: var(--sl-radius-sm);
   background: var(--sl-color-surface2);
-  color: var(--sl-color-teal-strong);
+  color: var(--sl-color-brand-strong);
 }
 
 .feed__body {
@@ -454,7 +454,7 @@
 }
 
 .hours li[data-today='true'] {
-  color: var(--sl-color-mint);
+  color: var(--sl-color-lavender);
   font-weight: 650;
 }
 
@@ -510,7 +510,7 @@
   border-radius: 50%;
   right: -120px;
   bottom: -120px;
-  background: color-mix(in srgb, var(--sl-color-teal) 30%, transparent);
+  background: color-mix(in srgb, var(--sl-color-brand) 30%, transparent);
 }
 
 .login__stack {
@@ -540,7 +540,7 @@
   top: 64px;
   left: 24px;
   right: 0;
-  background: var(--sl-color-mint);
+  background: var(--sl-color-lavender);
   transform: rotate(1.5deg);
 }
 

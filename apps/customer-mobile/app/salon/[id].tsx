@@ -21,8 +21,8 @@ import {
   estimateTravelRange,
   etaRange,
 } from '../../src/services/location.service';
+import { P } from '../../src/theme/palette';
 
-const MAROON = '#A50000';
 
 type Tab = 'services' | 'about' | 'reviews';
 
@@ -48,10 +48,10 @@ function QueueSection({ salon }: { salon: SalonDetailDto }) {
       <View style={styles.queueHeader}>
         <Text style={styles.queueTitle}>🎫 Live Queue</Text>
         <View style={[styles.queueStatusBadge, {
-          backgroundColor: isQueueOpen ? '#E8F5E9' : '#F5F5F5',
+          backgroundColor: isQueueOpen ? P.successSoft : P.surface2,
         }]}>
           <Text style={[styles.queueStatusText, {
-            color: isQueueOpen ? '#1B7A38' : '#8A8780',
+            color: isQueueOpen ? P.success : P.inkFaint,
           }]}>
             {isQueueOpen ? 'Open' : isOpen ? 'No queue data' : 'Closed'}
           </Text>
@@ -98,11 +98,11 @@ function QueueSection({ salon }: { salon: SalonDetailDto }) {
       )}
 
       <Pressable
-        style={[styles.joinBtn, { backgroundColor: '#FFF', borderWidth: 2, borderColor: MAROON, marginTop: 8 }]}
+        style={[styles.joinBtn, { backgroundColor: P.surface, borderWidth: 2, borderColor: P.accent, marginTop: 8 }]}
         onPress={() => router.push(`/appointment/book/${salon.id}` as Href)}
         accessibilityRole="button"
       >
-        <Text style={[styles.joinBtnText, { color: MAROON }]}>Book a Time</Text>
+        <Text style={[styles.joinBtnText, { color: P.accent }]}>Book a Time</Text>
       </Pressable>
     </View>
   );
@@ -125,17 +125,17 @@ export default function SalonDetailScreen() {
 
   if (isLoading || !salon) {
     return (
-      <View style={{ flex: 1, backgroundColor: '#FAFAFA', alignItems: 'center', justifyContent: 'center' }}>
-        <ActivityIndicator size="large" color={MAROON} />
+      <View style={{ flex: 1, backgroundColor: P.bg, alignItems: 'center', justifyContent: 'center' }}>
+        <ActivityIndicator size="large" color={P.accent} />
       </View>
     );
   }
 
   if (isError) {
     return (
-      <View style={{ flex: 1, backgroundColor: '#FAFAFA', alignItems: 'center', justifyContent: 'center', gap: 12, padding: 32 }}>
-        <Text style={{ fontSize: 18, fontWeight: '700', color: '#1E1E1C' }}>Couldn't load salon</Text>
-        <Text style={{ color: '#605E57', textAlign: 'center' }}>Check your connection and try again.</Text>
+      <View style={{ flex: 1, backgroundColor: P.bg, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 32 }}>
+        <Text style={{ fontSize: 18, fontWeight: '700', color: P.ink }}>Couldn't load salon</Text>
+        <Text style={{ color: P.inkSoft, textAlign: 'center' }}>Check your connection and try again.</Text>
         <Pressable onPress={() => router.back()} style={styles.joinBtn}>
           <Text style={styles.joinBtnText}>Go back</Text>
         </Pressable>
@@ -149,7 +149,7 @@ export default function SalonDetailScreen() {
     : null;
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#FAFAFA' }}>
+    <View style={{ flex: 1, backgroundColor: P.bg }}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: insets.bottom + 80 }}
@@ -159,13 +159,13 @@ export default function SalonDetailScreen() {
           {salon.photoUrl ? (
             <Image source={{ uri: salon.photoUrl }} style={styles.heroImage} resizeMode="cover" />
           ) : (
-            <View style={[styles.heroImage, { backgroundColor: '#F0EDE8', alignItems: 'center', justifyContent: 'center' }]}>
+            <View style={[styles.heroImage, { backgroundColor: P.surface2, alignItems: 'center', justifyContent: 'center' }]}>
               <Text style={{ fontSize: 60 }}>✂️</Text>
             </View>
           )}
           <View style={[styles.heroControls, { top: insets.top + 12 }]}>
             <Pressable style={styles.heroBtn} onPress={() => router.back()} accessibilityRole="button">
-              <Text style={{ fontSize: 18, color: '#1E1E1C' }}>←</Text>
+              <Text style={{ fontSize: 18, color: P.ink }}>←</Text>
             </Pressable>
             <Pressable style={styles.heroBtn} onPress={() => setSaved((v) => !v)} accessibilityRole="button">
               <Text style={{ fontSize: 20 }}>{saved ? '❤️' : '🤍'}</Text>
@@ -178,10 +178,10 @@ export default function SalonDetailScreen() {
           <View style={styles.nameRow}>
             <Text style={styles.salonName}>{salon.name}</Text>
             <View style={[styles.openBadge, {
-              backgroundColor: salon.openState === 'open' ? '#E8F5E9' : '#F5F5F5',
+              backgroundColor: salon.openState === 'open' ? P.successSoft : P.surface2,
             }]}>
               <Text style={[styles.openText, {
-                color: salon.openState === 'open' ? '#1B7A38' : '#8A8780',
+                color: salon.openState === 'open' ? P.success : P.inkFaint,
               }]}>
                 {salon.openState === 'open' ? '● Open' : '● Closed'}
               </Text>
@@ -274,7 +274,7 @@ export default function SalonDetailScreen() {
               </View>
             ))}
             {salon.services.filter((s) => s.active).length === 0 && (
-              <Text style={{ color: '#8A8780', textAlign: 'center', padding: 24 }}>No services listed yet.</Text>
+              <Text style={{ color: P.inkFaint, textAlign: 'center', padding: 24 }}>No services listed yet.</Text>
             )}
           </View>
         )}
@@ -283,11 +283,11 @@ export default function SalonDetailScreen() {
         {activeTab === 'reviews' && (
           <View style={{ padding: 16 }}>
             {salonRating && salonRating.count > 0 ? (
-              <View style={{ backgroundColor: '#fff', borderRadius: 16, padding: 16, marginBottom: 16 }}>
-                <Text style={{ fontSize: 28, fontWeight: '700', color: '#1E1E1C' }}>
+              <View style={{ backgroundColor: P.surface, borderRadius: 16, padding: 16, marginBottom: 16 }}>
+                <Text style={{ fontSize: 28, fontWeight: '700', color: P.ink }}>
                   {salonRating.average.toFixed(1)} ★
                 </Text>
-                <Text style={{ color: '#605E57', marginBottom: 12 }}>
+                <Text style={{ color: P.inkSoft, marginBottom: 12 }}>
                   based on {salonRating.count} reviews
                 </Text>
                 {([5, 4, 3, 2, 1] as const).map((star) => {
@@ -295,40 +295,40 @@ export default function SalonDetailScreen() {
                   const pct = salonRating.count > 0 ? (count / salonRating.count) * 100 : 0;
                   return (
                     <View key={star} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                      <Text style={{ width: 20, color: '#605E57' }}>{star}★</Text>
-                      <View style={{ flex: 1, height: 8, backgroundColor: '#E9E3D6', borderRadius: 4, overflow: 'hidden' }}>
-                        <View style={{ width: `${pct}%`, height: '100%', backgroundColor: '#F7C65B', borderRadius: 4 }} />
+                      <Text style={{ width: 20, color: P.inkSoft }}>{star}★</Text>
+                      <View style={{ flex: 1, height: 8, backgroundColor: P.surface2, borderRadius: 4, overflow: 'hidden' }}>
+                        <View style={{ width: `${pct}%`, height: '100%', backgroundColor: P.warmYellow, borderRadius: 4 }} />
                       </View>
-                      <Text style={{ width: 24, color: '#605E57', textAlign: 'right' }}>{count}</Text>
+                      <Text style={{ width: 24, color: P.inkSoft, textAlign: 'right' }}>{count}</Text>
                     </View>
                   );
                 })}
               </View>
             ) : (
               <View style={{ padding: 24, alignItems: 'center' }}>
-                <Text style={{ color: '#605E57', fontSize: 16, textAlign: 'center' }}>No reviews yet.</Text>
+                <Text style={{ color: P.inkSoft, fontSize: 16, textAlign: 'center' }}>No reviews yet.</Text>
               </View>
             )}
 
             {reviewsData?.items.map((review) => (
-              <View key={review.id} style={{ backgroundColor: '#fff', borderRadius: 16, padding: 16, marginBottom: 12 }}>
+              <View key={review.id} style={{ backgroundColor: P.surface, borderRadius: 16, padding: 16, marginBottom: 12 }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 }}>
-                  <Text style={{ color: '#F7C65B', fontSize: 16 }}>{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</Text>
-                  <Text style={{ color: '#605E57', fontSize: 12 }}>
+                  <Text style={{ color: P.warmYellow, fontSize: 16 }}>{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</Text>
+                  <Text style={{ color: P.inkSoft, fontSize: 12 }}>
                     {new Date(review.createdAt).toLocaleDateString('en-IN')}
                   </Text>
                 </View>
                 {review.comment ? (
-                  <Text style={{ color: '#1E1E1C' }}>"{review.comment}"</Text>
+                  <Text style={{ color: P.ink }}>"{review.comment}"</Text>
                 ) : null}
-                <Text style={{ color: '#605E57', fontSize: 12, marginTop: 4 }}>
+                <Text style={{ color: P.inkSoft, fontSize: 12, marginTop: 4 }}>
                   — {review.customerName ?? 'Customer'}
                 </Text>
               </View>
             ))}
 
             {(!reviewsData?.items.length && salonRating?.count === 0) && (
-              <Text style={{ color: '#605E57', textAlign: 'center' }}>
+              <Text style={{ color: P.inkSoft, textAlign: 'center' }}>
                 Be the first to share your experience.
               </Text>
             )}
@@ -345,7 +345,7 @@ export default function SalonDetailScreen() {
             ) : null}
             {salon.hours.configured ? (
               <View style={{ gap: 4 }}>
-                <Text style={{ fontWeight: '700', color: '#1E1E1C', fontSize: 15 }}>Hours</Text>
+                <Text style={{ fontWeight: '700', color: P.ink, fontSize: 15 }}>Hours</Text>
                 {salon.hours.days.filter((d) => d.isOpen).map((d) => {
                   const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
                   return (
@@ -390,13 +390,13 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   infoCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: P.surface,
     marginHorizontal: 16,
     marginTop: -24,
     borderRadius: 20,
     padding: 16,
     elevation: 4,
-    shadowColor: '#000',
+    shadowColor: P.ink,
     shadowOpacity: 0.08,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },
@@ -410,7 +410,7 @@ const styles = StyleSheet.create({
   salonName: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#1E1E1C',
+    color: P.ink,
     flex: 1,
   },
   openBadge: {
@@ -431,39 +431,39 @@ const styles = StyleSheet.create({
   ratingText: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#1E1E1C',
+    color: P.ink,
   },
   metaDot: {
-    color: '#C0BBBB',
+    color: P.inkFaint,
   },
   metaText: {
     fontSize: 13,
-    color: '#8A8780',
+    color: P.inkFaint,
   },
   addressText: {
     fontSize: 13,
-    color: '#8A8780',
+    color: P.inkFaint,
   },
   directionsBtn: {
     marginTop: 4,
     borderWidth: 1.5,
-    borderColor: MAROON,
+    borderColor: P.accent,
     borderRadius: 12,
     paddingVertical: 10,
     alignItems: 'center',
   },
   directionsBtnText: {
-    color: MAROON,
+    color: P.accent,
     fontWeight: '700',
     fontSize: 14,
   },
   queueSection: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: P.surface,
     margin: 16,
     borderRadius: 20,
     padding: 16,
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: P.ink,
     shadowOpacity: 0.05,
     shadowRadius: 8,
     gap: 12,
@@ -476,7 +476,7 @@ const styles = StyleSheet.create({
   queueTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#1E1E1C',
+    color: P.ink,
   },
   queueStatusBadge: {
     borderRadius: 20,
@@ -491,7 +491,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    backgroundColor: '#FAFAFA',
+    backgroundColor: P.bg,
     borderRadius: 14,
     padding: 16,
   },
@@ -502,39 +502,39 @@ const styles = StyleSheet.create({
   queueStatNum: {
     fontSize: 22,
     fontWeight: '800',
-    color: '#1E1E1C',
+    color: P.ink,
     fontVariant: ['tabular-nums'],
   },
   queueStatLabel: {
     fontSize: 12,
-    color: '#8A8780',
+    color: P.inkFaint,
   },
   queueDivider: {
     width: 1,
     height: 40,
-    backgroundColor: '#E9E3D6',
+    backgroundColor: P.surface2,
   },
   queueUnavail: {
     fontSize: 14,
-    color: '#8A8780',
+    color: P.inkFaint,
     textAlign: 'center',
     paddingVertical: 8,
   },
   joinBtn: {
-    backgroundColor: MAROON,
+    backgroundColor: P.accentFill,
     borderRadius: 14,
     paddingVertical: 14,
     alignItems: 'center',
   },
   joinBtnText: {
-    color: '#FFFFFF',
+    color: P.onAccent,
     fontWeight: '700',
     fontSize: 16,
   },
   tabsRow: {
     flexDirection: 'row',
     marginHorizontal: 16,
-    backgroundColor: '#F0EDE8',
+    backgroundColor: P.surface2,
     borderRadius: 14,
     padding: 4,
     marginBottom: 4,
@@ -546,19 +546,19 @@ const styles = StyleSheet.create({
     borderRadius: 11,
   },
   tabBtnActive: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: P.surface,
     elevation: 1,
-    shadowColor: '#000',
+    shadowColor: P.ink,
     shadowOpacity: 0.06,
     shadowRadius: 4,
   },
   tabText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#8A8780',
+    color: P.inkFaint,
   },
   tabTextActive: {
-    color: MAROON,
+    color: P.accent,
   },
   servicesList: {
     paddingHorizontal: 16,
@@ -569,23 +569,23 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: P.surface,
     borderRadius: 14,
     padding: 14,
     marginBottom: 10,
     elevation: 1,
-    shadowColor: '#000',
+    shadowColor: P.ink,
     shadowOpacity: 0.04,
     shadowRadius: 6,
   },
   serviceName: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#1E1E1C',
+    color: P.ink,
   },
   serviceDuration: {
     fontSize: 12,
-    color: '#8A8780',
+    color: P.inkFaint,
     marginTop: 2,
   },
   serviceRight: {
@@ -595,16 +595,16 @@ const styles = StyleSheet.create({
   servicePrice: {
     fontSize: 16,
     fontWeight: '700',
-    color: MAROON,
+    color: P.accent,
   },
   bookBtn: {
-    backgroundColor: MAROON,
+    backgroundColor: P.accentFill,
     borderRadius: 8,
     paddingHorizontal: 14,
     paddingVertical: 6,
   },
   bookBtnText: {
-    color: '#FFFFFF',
+    color: P.onAccent,
     fontWeight: '700',
     fontSize: 13,
   },
@@ -614,7 +614,7 @@ const styles = StyleSheet.create({
   },
   aboutText: {
     fontSize: 15,
-    color: '#605E57',
+    color: P.inkSoft,
     lineHeight: 24,
   },
 });

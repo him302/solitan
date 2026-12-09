@@ -2,8 +2,8 @@ import { Pressable, Text, View, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { requestLocationPermission } from '../src/services/location.service';
+import { P } from '../src/theme/palette';
 
-const MAROON = '#A50000';
 
 export default function LocationPermissionScreen() {
   const router = useRouter();
@@ -60,7 +60,7 @@ export default function LocationPermissionScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FAFAFA',
+    backgroundColor: P.bg,
     paddingHorizontal: 32,
     justifyContent: 'space-between',
   },
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     width: 120,
     height: 120,
     borderRadius: 36,
-    backgroundColor: '#FFF0F0',
+    backgroundColor: P.dangerSoft,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 8,
@@ -85,12 +85,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 26,
     fontWeight: '700',
-    color: '#1E1E1C',
+    color: P.ink,
     textAlign: 'center',
   },
   body: {
     fontSize: 15,
-    color: '#605E57',
+    color: P.inkSoft,
     textAlign: 'center',
     lineHeight: 22,
   },
@@ -98,13 +98,13 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   allowBtn: {
-    backgroundColor: MAROON,
+    backgroundColor: P.accentFill,
     borderRadius: 28,
     paddingVertical: 16,
     alignItems: 'center',
   },
   allowText: {
-    color: '#FFFFFF',
+    color: P.onAccent,
     fontSize: 16,
     fontWeight: '700',
   },
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
   },
   skipText: {
     fontSize: 15,
-    color: '#8A8780',
+    color: P.inkFaint,
     fontWeight: '500',
   },
 });

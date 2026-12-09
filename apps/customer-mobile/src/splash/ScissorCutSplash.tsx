@@ -7,7 +7,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
-import { BRAND_MAROON, BRAND_WHITE } from '@soliton/design-tokens';
+import { BRAND_WHITE } from '@soliton/design-tokens';
 import { useReducedMotion } from '@soliton/ui';
 import {
   bladeOpening,
@@ -16,6 +16,7 @@ import {
   scissorPath,
   weaveLines,
 } from './choreography';
+import { P } from '../theme/palette';
 
 /**
  * The Solitan opening animation: a maroon cloth is cut across the middle by a travelling
@@ -296,7 +297,7 @@ const styles = StyleSheet.create({
     width: 84,
     height: 84,
     borderRadius: 26,
-    backgroundColor: BRAND_MAROON,
+    backgroundColor: P.accentFill,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 18,
@@ -305,13 +306,13 @@ const styles = StyleSheet.create({
   wordmark: {
     fontSize: 38,
     fontWeight: '800',
-    color: BRAND_MAROON,
+    color: P.accent,
     letterSpacing: 7,
   },
   tagline: {
     marginTop: 10,
     fontSize: 15,
-    color: '#605E57',
+    color: P.inkSoft,
     letterSpacing: 0.2,
   },
 
@@ -323,7 +324,7 @@ const styles = StyleSheet.create({
   },
   cloth: {
     flex: 1,
-    backgroundColor: BRAND_MAROON,
+    backgroundColor: P.accentFill,
     overflow: 'hidden',
   },
   weaveLine: {
@@ -361,7 +362,7 @@ const styles = StyleSheet.create({
   },
   tooth: {
     flex: 1,
-    backgroundColor: BRAND_MAROON,
+    backgroundColor: P.accentFill,
   },
 
   cutSeam: {
@@ -388,7 +389,7 @@ const styles = StyleSheet.create({
     height: 15,
     borderRadius: 8,
     borderWidth: 2.5,
-    borderColor: '#F2E7E7',
+    borderColor: P.line,
     backgroundColor: 'transparent',
   },
   bladeColumn: {
@@ -399,7 +400,7 @@ const styles = StyleSheet.create({
     width: BLADE_LENGTH,
     height: 3,
     borderRadius: 2,
-    backgroundColor: '#FFF4F4',
+    backgroundColor: P.dangerSoft,
     marginVertical: 1,
   },
   pivot: {
@@ -408,6 +409,6 @@ const styles = StyleSheet.create({
     width: 7,
     height: 7,
     borderRadius: 4,
-    backgroundColor: '#F2E7E7',
+    backgroundColor: P.surface2,
   },
 });

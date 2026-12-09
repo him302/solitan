@@ -41,14 +41,14 @@
 }
 
 .btn--primary {
-  --btn-bg: var(--sl-color-teal);
+  --btn-bg: var(--sl-color-brand);
   --btn-ink: var(--sl-color-ink-on-pastel);
   --btn-border: transparent;
   box-shadow: var(--sl-shadow-sm);
 }
 
 .btn--success {
-  --btn-bg: var(--sl-color-mint);
+  --btn-bg: var(--sl-color-lavender);
   --btn-ink: var(--sl-color-ink-on-pastel);
   --btn-border: transparent;
 }
@@ -128,8 +128,8 @@
   --card-muted: var(--sl-color-ink-on-pastel-muted);
 }
 
-.card--mint {
-  background: var(--sl-color-mint);
+.card--lavender {
+  background: var(--sl-color-lavender);
 }
 .card--cream {
   background: var(--sl-color-cream);
@@ -143,8 +143,8 @@
 .card--butter {
   background: var(--sl-color-butter);
 }
-.card--teal {
-  background: var(--sl-color-teal);
+.card--brand {
+  background: var(--sl-color-brand);
 }
 
 .card--pastel :focus-visible {
@@ -243,7 +243,7 @@
 .input:hover,
 .textarea:hover,
 .select:hover {
-  border-color: var(--sl-color-teal);
+  border-color: var(--sl-color-brand);
 }
 
 .input[aria-invalid='true'] {
@@ -366,7 +366,7 @@
   height: 36px;
   flex: none;
   border-radius: var(--sl-radius-sm);
-  background: rgba(7, 29, 34, 0.1);
+  background: rgba(20, 14, 36, 0.1);
 }
 
 .kpi__value {
@@ -383,8 +383,8 @@
   color: var(--sl-color-ink-on-pastel-muted);
 }
 
-.kpi--mint {
-  background: var(--sl-color-mint);
+.kpi--lavender {
+  background: var(--sl-color-lavender);
 }
 .kpi--cream {
   background: var(--sl-color-cream);
@@ -398,8 +398,8 @@
 .kpi--butter {
   background: var(--sl-color-butter);
 }
-.kpi--teal {
-  background: var(--sl-color-teal);
+.kpi--brand {
+  background: var(--sl-color-brand);
 }
 
 /* ── Segmented control ──────────────────────────────────────────────────── */
@@ -434,7 +434,7 @@
 }
 
 .seg__btn[aria-pressed='true'] {
-  background: var(--sl-color-teal);
+  background: var(--sl-color-brand);
   color: var(--sl-color-ink-on-pastel);
 }
 
@@ -652,7 +652,7 @@
 }
 
 .cell-link:hover {
-  text-decoration-color: var(--sl-color-teal);
+  text-decoration-color: var(--sl-color-brand);
 }
 
 /* Mobile list rendering for tables. */
@@ -826,7 +826,7 @@
 }
 
 .toast--success {
-  background: var(--sl-color-mint);
+  background: var(--sl-color-lavender);
 }
 
 .toast--error {

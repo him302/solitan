@@ -14,6 +14,7 @@ import {
   useSalonHealthScore,
 } from '../../src/hooks/useReporting';
 import { api } from '../../src/api';
+import { P } from '../../src/theme/palette';
 
 const PRESETS: { label: string; value: AnalyticsDatePreset }[] = [
   { label: 'Today',   value: 'today' },
@@ -24,11 +25,11 @@ const PRESETS: { label: string; value: AnalyticsDatePreset }[] = [
 const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 const HEALTH_COLORS: Record<string, string> = {
-  excellent: '#1F7A38',
-  good: '#1F7A38',
-  fair: '#9A5B00',
-  needs_attention: '#B32430',
-  insufficient_data: '#605E57',
+  excellent: P.success,
+  good: P.success,
+  fair: P.warning,
+  needs_attention: P.danger,
+  insufficient_data: P.inkSoft,
 };
 
 export default function SalonAnalyticsScreen() {

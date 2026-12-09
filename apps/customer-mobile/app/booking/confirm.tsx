@@ -10,6 +10,7 @@ import { useSalonQueue } from '../../src/hooks/useQueue';
 import { useSalonStaff } from '../../src/hooks/useMySalon';
 import { formatPrice, formatDuration } from '../../src/utils/format';
 import { etaRange as etaRangeLabel } from '../../src/services/location.service';
+import { P } from '../../src/theme/palette';
 
 function Row({ label, value }: { label: string; value: string }) {
   const theme = useTheme();
@@ -139,8 +140,8 @@ export default function BookingConfirmScreen() {
                     <Text style={{ fontSize: 11, color: theme.colors.inkSoft }}>Est. wait</Text>
                   </View>
                   <View style={{ flex: 1, alignItems: 'center' }}>
-                    <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, backgroundColor: queueSnapshot.status === 'open' ? '#E8F5E9' : '#FFF3E0' }}>
-                      <Text style={{ fontSize: 11, fontWeight: '700', color: queueSnapshot.status === 'open' ? '#1B7A38' : '#E65100' }}>
+                    <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, backgroundColor: queueSnapshot.status === 'open' ? P.successSoft : P.warningSoft }}>
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: queueSnapshot.status === 'open' ? P.success : P.warning }}>
                         {queueSnapshot.status.toUpperCase()}
                       </Text>
                     </View>

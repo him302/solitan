@@ -10,6 +10,7 @@ import { useTheme } from '@soliton/ui';
 import { useQuery } from '@tanstack/react-query';
 import type { ReviewDto, ReviewStatus, SalonRatingSummary } from '@soliton/api-contract';
 import { api } from '../../src/api';
+import { P } from '../../src/theme/palette';
 
 const STATUS_LABELS: Record<ReviewStatus, string> = {
   published: 'Published',
@@ -22,11 +23,11 @@ function StarBar({ label, count, total }: { label: string; count: number; total:
   const pct = total > 0 ? (count / total) * 100 : 0;
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-      <Text style={{ width: 24, color: '#605E57', fontSize: 12 }}>{label}★</Text>
-      <View style={{ flex: 1, height: 6, backgroundColor: '#E9E3D6', borderRadius: 3, overflow: 'hidden' }}>
-        <View style={{ width: `${pct}%`, height: '100%', backgroundColor: '#F7C65B', borderRadius: 3 }} />
+      <Text style={{ width: 24, color: P.inkSoft, fontSize: 12 }}>{label}★</Text>
+      <View style={{ flex: 1, height: 6, backgroundColor: P.surface2, borderRadius: 3, overflow: 'hidden' }}>
+        <View style={{ width: `${pct}%`, height: '100%', backgroundColor: P.warmYellow, borderRadius: 3 }} />
       </View>
-      <Text style={{ width: 20, color: '#605E57', fontSize: 12, textAlign: 'right' }}>{count}</Text>
+      <Text style={{ width: 20, color: P.inkSoft, fontSize: 12, textAlign: 'right' }}>{count}</Text>
     </View>
   );
 }

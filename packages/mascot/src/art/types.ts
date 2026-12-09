@@ -5,7 +5,8 @@
  */
 
 /** Semantic paint keys. Resolved to real colours per variant (see palette.ts). */
-export type PuffPaint = 'light' | 'primary' | 'royal' | 'navy' | 'white' | 'none';
+export type PuffPaint =
+  'light' | 'primary' | 'royal' | 'navy' | 'white' | 'blush' | 'gold' | 'pink' | 'none';
 
 export interface PuffPaintProps {
   fill?: PuffPaint;

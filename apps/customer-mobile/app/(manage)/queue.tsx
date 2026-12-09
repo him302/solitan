@@ -36,6 +36,7 @@ import {
   useCancelAsStaff,
 } from '../../src/hooks/useQueue';
 import { useSalonServices } from '../../src/hooks/useServices';
+import { P } from '../../src/theme/palette';
 
 type QueueStatus = 'open' | 'limited' | 'paused' | 'closed';
 
@@ -617,7 +618,7 @@ function SmallAction({ label, color, onPress, loading, theme }: { label: string;
       accessibilityRole="button"
       style={{ backgroundColor: color, borderRadius: theme.radius.button, paddingHorizontal: theme.spacing.s3, paddingVertical: theme.spacing.s1, opacity: loading ? 0.5 : 1 }}
     >
-      <Text style={{ color: '#FFFFFF', fontWeight: '600', fontSize: theme.type.caption.size }}>{label}</Text>
+      <Text style={{ color: P.onAccent, fontWeight: '600', fontSize: theme.type.caption.size }}>{label}</Text>
     </Pressable>
   );
 }
@@ -657,7 +658,7 @@ function EntryCard({
             #{entry.tokenNumber}
           </Text>
           <View style={{ backgroundColor: stateColor, borderRadius: theme.radius.pill, paddingHorizontal: theme.spacing.s2, paddingVertical: 2 }}>
-            <Text style={{ color: '#FFFFFF', fontSize: 11, fontWeight: '600' }}>
+            <Text style={{ color: P.onAccent, fontSize: 11, fontWeight: '600' }}>
               {entry.entryState.replace('_', ' ')}
             </Text>
           </View>

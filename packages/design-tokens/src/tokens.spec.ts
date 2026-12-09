@@ -5,7 +5,8 @@ import {
   motion,
   contrastRatio,
   BRAND_MAROON,
-  BRAND_MAROON_DARK,
+  BRAND_PURPLE,
+  BRAND_PURPLE_DARK,
   BRAND_WHITE,
 } from './index';
 import { generateTokensCss } from './css';
@@ -23,8 +24,9 @@ describe('design tokens', () => {
     }
   });
 
-  it('defaults to Solitan Royal Maroon', () => {
-    expect(createColorTokens().light.accent).toBe(BRAND_MAROON);
+  it('defaults to Soliton Violet', () => {
+    expect(createColorTokens().light.accent).toBe(BRAND_PURPLE);
+    expect(contrastRatio('#FFFFFF', BRAND_PURPLE)).toBeGreaterThanOrEqual(4.5);
     expect(BRAND_MAROON).toBe('#A50000');
     expect(BRAND_WHITE).toBe('#FFFFFF');
   });
@@ -37,11 +39,12 @@ describe('design tokens', () => {
     expect(createColorTokens('#123456', '#654321').dark.accent).toBe('#654321');
   });
 
-  it('lightens the accent for dark mode, because Royal Maroon is unreadable there', () => {
+  it('lightens the accent for dark mode, because deep violet is unreadable on black', () => {
     const { dark } = createColorTokens();
-    expect(dark.accent).toBe(BRAND_MAROON_DARK);
+    expect(dark.accent).toBe(BRAND_PURPLE_DARK);
     // The reason this override exists — guards against anyone "simplifying" it away.
-    expect(contrastRatio(BRAND_MAROON, dark.bg)).toBeLessThan(4.5);
+    expect(contrastRatio(BRAND_PURPLE, dark.bg)).toBeLessThan(4.5);
+    expect(contrastRatio(dark.accentInk, dark.accent)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(dark.accent, dark.bg)).toBeGreaterThanOrEqual(4.5);
   });
 

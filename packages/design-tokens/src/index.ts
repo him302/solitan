@@ -5,7 +5,7 @@
  *  - React Native (mobile) via the typed theme (see @soliton/ui `createTheme`)
  *  - Web (admin) via generated CSS variables (see `./css`)
  *
- * The brand accent defaults to Solitan Royal Maroon and stays a configurable slot, so a
+ * The brand accent defaults to Soliton Violet (purple on black) and stays a configurable slot, so a
  * white-label deployment can override it without forking the system. Status is conveyed by
  * color + icon + label in components, never color alone.
  */
@@ -19,7 +19,7 @@ export interface SemanticColors {
   readonly ink: string;
   readonly inkSoft: string;
   readonly line: string;
-  /** Primary brand accent. Defaults to {@link BRAND_MAROON}; overridable per deployment. */
+  /** Primary brand accent. Defaults to {@link BRAND_PURPLE}; overridable per deployment. */
   readonly accent: string;
   /** Text/icon color that sits *on* the accent. Scheme-dependent — see {@link createColorTokens}. */
   readonly accentInk: string;
@@ -38,6 +38,18 @@ export interface SemanticColors {
  * the light background, so it is safe for body text, icons and filled buttons in light mode.
  */
 export const BRAND_MAROON = '#A50000';
+
+/**
+ * Soliton Violet — the primary brand colour (purple and black theme). White on it is
+ * 7.1:1, so it is safe for filled buttons, icons and text in light mode.
+ */
+export const BRAND_PURPLE = '#6D28D9';
+
+/** Dark-mode violet: 7.2:1 on the near-black background; dark ink sits on it. */
+export const BRAND_PURPLE_DARK = '#A78BFA';
+
+/** Near-black used for the dark (default) background. */
+export const BRAND_BLACK = '#0A0910';
 
 /** Secondary brand color. */
 export const BRAND_WHITE = '#FFFFFF';
@@ -64,19 +76,23 @@ export const PLACEHOLDER_ACCENT = '#4A4A4A';
  * silent mix of someone else's brand with ours.
  */
 export function createColorTokens(
-  accent: string = BRAND_MAROON,
-  darkAccent: string = accent === BRAND_MAROON ? BRAND_MAROON_DARK : accent,
+  accent: string = BRAND_PURPLE,
+  darkAccent: string = accent === BRAND_PURPLE
+    ? BRAND_PURPLE_DARK
+    : accent === BRAND_MAROON
+      ? BRAND_MAROON_DARK
+      : accent,
 ): Record<ColorScheme, SemanticColors> {
   return {
     light: {
-      bg: '#FBF8F1',
+      bg: '#FAF8FF',
       surface: '#FFFFFF',
-      surface2: '#F3EFE6',
-      ink: '#1E1E1C',
-      inkSoft: '#605E57',
-      line: '#E9E3D6',
+      surface2: '#F1EDFA',
+      ink: '#121019',
+      inkSoft: '#5A556A',
+      line: '#E6E0F2',
       accent,
-      // White on Royal Maroon = 8.08:1.
+      // White on Soliton Violet = 7.1:1.
       accentInk: BRAND_WHITE,
       peach: '#FFB59E',
       warmYellow: '#F7C65B',
@@ -86,16 +102,15 @@ export function createColorTokens(
       info: '#1F56C4',
     },
     dark: {
-      bg: '#130002',
-      surface: '#1E0009',
-      surface2: '#29000F',
-      ink: '#FAF0F2',
-      inkSoft: '#C9A4AE',
-      line: '#3A0F1E',
+      bg: BRAND_BLACK,
+      surface: '#15121E',
+      surface2: '#1E1A2A',
+      ink: '#F5F2FF',
+      inkSoft: '#B4ACCB',
+      line: '#2D2840',
       accent: darkAccent,
-      // Dark ink on the lightened maroon = 5.05:1. White would be only 3.31:1, which fails
-      // for button labels, so the ink flips rather than the accent being darkened further.
-      accentInk: '#1E1E1C',
+      // Near-black ink on the light violet; white would fail for button labels.
+      accentInk: '#14101F',
       peach: '#E8997F',
       warmYellow: '#E6B34A',
       success: '#55D07E',

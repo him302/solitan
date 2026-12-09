@@ -3,7 +3,7 @@ import { puffColors, type PuffVariant } from './palette';
 
 /* -------------------------------------------------------------------------------------
  * Puff geometry. viewBox 0 0 200 200. The figure is a round, fluffy puffball with a
- * three-puff "cloud crown", a wide light face patch, big navy eyes with two highlights,
+ * pair of soft rounded ears, a wide light face patch, big glossy eyes with two highlights,
  * mitten hands and stubby feet. Being round, it reads the same from the front and the
  * side, which keeps the turnaround honest at any size.
  * ----------------------------------------------------------------------------------- */
@@ -134,7 +134,8 @@ export type PuffProp =
   | 'sweat'
   | 'check'
   | 'chart'
-  | 'thought';
+  | 'thought'
+  | 'heart';
 
 export const PUFF_PROPS: readonly PuffProp[] = [
   'none',
@@ -150,10 +151,14 @@ export const PUFF_PROPS: readonly PuffProp[] = [
   'check',
   'chart',
   'thought',
+  'heart',
 ];
 
 const star = (cx: number, cy: number, r: number): string =>
   `M${cx} ${cy - r} Q${cx} ${cy} ${cx + r} ${cy} Q${cx} ${cy} ${cx} ${cy + r} Q${cx} ${cy} ${cx - r} ${cy} Q${cx} ${cy} ${cx} ${cy - r} Z`;
+
+const heart = (cx: number, cy: number, s: number): string =>
+  `M${cx} ${cy + s * 0.9} C${cx - s * 1.6} ${cy - s * 0.2} ${cx - s * 0.6} ${cy - s * 1.3} ${cx} ${cy - s * 0.45} C${cx + s * 0.6} ${cy - s * 1.3} ${cx + s * 1.6} ${cy - s * 0.2} ${cx} ${cy + s * 0.9} Z`;
 
 const zed = (cx: number, cy: number, s: number): string =>
   `M${cx - s / 2} ${cy - s / 2} L${cx + s / 2} ${cy - s / 2} L${cx - s / 2} ${cy + s / 2} L${cx + s / 2} ${cy + s / 2}`;
@@ -163,9 +168,21 @@ function propShapes(prop: PuffProp): PuffShape[] {
   switch (prop) {
     case 'sparkles':
       return [
-        { type: 'path', d: star(34, 50, 10), fill: 'primary', stroke: 'navy', strokeWidth: 2 },
-        { type: 'path', d: star(172, 42, 8), fill: 'royal', stroke: 'navy', strokeWidth: 2 },
-        { type: 'path', d: star(156, 18, 5), fill: 'primary', stroke: 'navy', strokeWidth: 1.5 },
+        { type: 'path', d: star(34, 50, 10), fill: 'gold' },
+        { type: 'path', d: star(172, 42, 8), fill: 'gold' },
+        { type: 'path', d: star(156, 18, 5), fill: 'gold' },
+        {
+          type: 'path',
+          d: 'M150 30 L144 22 M162 28 L164 18 M174 34 L182 28',
+          fill: 'none',
+          stroke: 'gold',
+          strokeWidth: 3.5,
+        },
+      ];
+    case 'heart':
+      return [
+        { type: 'path', d: heart(170, 46, 11), fill: 'pink' },
+        { type: 'path', d: heart(150, 22, 6), fill: 'pink', opacity: 0.8 },
       ];
     case 'confetti':
       return [
@@ -176,12 +193,12 @@ function propShapes(prop: PuffProp): PuffShape[] {
           width: 12,
           height: 6,
           rx: 2,
-          fill: 'primary',
-          stroke: 'navy',
+          fill: 'gold',
+          stroke: 'none',
           strokeWidth: 1.5,
           rotate: { angle: 24, cx: 30, cy: 59 },
         },
-        { type: 'circle', cx: 46, cy: 28, r: 4.5, fill: 'royal', stroke: 'navy', strokeWidth: 1.5 },
+        { type: 'circle', cx: 46, cy: 28, r: 4.5, fill: 'pink' },
         {
           type: 'rect',
           x: 150,
@@ -189,8 +206,8 @@ function propShapes(prop: PuffProp): PuffShape[] {
           width: 12,
           height: 6,
           rx: 2,
-          fill: 'light',
-          stroke: 'navy',
+          fill: 'royal',
+          stroke: 'none',
           strokeWidth: 1.5,
           rotate: { angle: -30, cx: 156, cy: 27 },
         },
@@ -199,11 +216,9 @@ function propShapes(prop: PuffProp): PuffShape[] {
           cx: 180,
           cy: 62,
           r: 4.5,
-          fill: 'primary',
-          stroke: 'navy',
-          strokeWidth: 1.5,
+          fill: 'gold',
         },
-        { type: 'path', d: star(62, 16, 7), fill: 'royal', stroke: 'navy', strokeWidth: 1.5 },
+        { type: 'path', d: star(62, 16, 7), fill: 'gold' },
         {
           type: 'rect',
           x: 14,
@@ -211,8 +226,8 @@ function propShapes(prop: PuffProp): PuffShape[] {
           width: 10,
           height: 5,
           rx: 2,
-          fill: 'light',
-          stroke: 'navy',
+          fill: 'pink',
+          stroke: 'none',
           strokeWidth: 1.5,
           rotate: { angle: -18, cx: 19, cy: 98 },
         },
@@ -413,15 +428,33 @@ function eyeShapes(
     return [arc(`M${r1(x - w)} ${EYE_Y} Q${r1(x)} ${EYE_Y + 9} ${r1(x + w)} ${EYE_Y}`)];
   const size =
     kind === 'wide'
-      ? { rx: 15.5, ry: 19 }
+      ? { rx: 16.5, ry: 19.5 }
       : kind === 'small'
-        ? { rx: 10, ry: 12 }
-        : { rx: 13.5, ry: 17 };
+        ? { rx: 11, ry: 13 }
+        : { rx: 15, ry: 17.5 };
+  // White sclera stays put; the iris (and its highlights) carries the gaze.
   const cx = x + lx * scaleX;
-  const cy = EYE_Y + ly;
-  const hi = kind === 'small' ? 0.75 : kind === 'wide' ? 1.15 : 1;
+  const cy = EYE_Y + 1.5 + ly;
+  const hi = kind === 'small' ? 0.75 : kind === 'wide' ? 1.1 : 1;
   return [
-    { type: 'ellipse', cx: r1(cx), cy, rx: r1(size.rx * scaleX), ry: size.ry, fill: 'navy' },
+    {
+      type: 'ellipse',
+      cx: r1(x),
+      cy: EYE_Y,
+      rx: r1(size.rx * scaleX),
+      ry: size.ry,
+      fill: 'white',
+      stroke: 'navy',
+      strokeWidth: 2.5,
+    },
+    {
+      type: 'ellipse',
+      cx: r1(cx),
+      cy: r1(cy),
+      rx: r1(size.rx * 0.8 * scaleX),
+      ry: r1(size.ry * 0.84),
+      fill: 'navy',
+    },
     {
       type: 'circle',
       cx: r1(cx + 4.5 * scaleX),
@@ -494,7 +527,7 @@ function mouthShapes(mouth: PuffMouth, mx: number): PuffShape[] {
           stroke: 'navy',
           strokeWidth: 2,
         },
-        { type: 'ellipse', cx: x(0), cy: y + 7.5, rx: 5, ry: 3, fill: 'primary' },
+        { type: 'ellipse', cx: x(0), cy: y + 7.5, rx: 5, ry: 3, fill: 'pink' },
       ];
     case 'o':
       return [{ type: 'ellipse', cx: x(0), cy: y + 2, rx: 4.5, ry: 5.5, fill: 'navy' }];
@@ -534,7 +567,24 @@ export function composePuff(options: ComposePuffOptions = {}): PuffScene {
   const rightEyeX = 120 + 24 * t;
   const showLeftEye = t < 0.85;
   const mouthX = 100 + 31 * t;
-  const crownShift = 8 * t;
+  const earShift = 8 * t;
+  const ear = (side: 1 | -1): PuffShape[] => {
+    const X = (n: number) => r1(100 + side * (n - 100) + earShift);
+    return [
+      {
+        type: 'path',
+        d: `M${X(44)} 86 Q${X(36)} 40 ${X(62)} 34 Q${X(80)} 36 ${X(92)} 60 Z`,
+        fill: 'primary',
+        stroke: 'navy',
+        strokeWidth: OUTLINE,
+      },
+      {
+        type: 'path',
+        d: `M${X(54)} 74 Q${X(50)} 50 ${X(64)} 46 Q${X(74)} 48 ${X(80)} 60 Z`,
+        fill: 'light',
+      },
+    ];
+  };
 
   const nodes: PuffNode[] = [];
   if (shadow) {
@@ -576,48 +626,7 @@ export function composePuff(options: ComposePuffOptions = {}): PuffScene {
       ],
     ),
   );
-  figure.push(
-    g(
-      'crown',
-      [100 + crownShift, 52],
-      [
-        {
-          type: 'circle',
-          cx: 84 + crownShift,
-          cy: 47,
-          r: 12,
-          fill: 'primary',
-          stroke: 'navy',
-          strokeWidth: OUTLINE,
-        },
-        {
-          type: 'circle',
-          cx: 116 + crownShift,
-          cy: 47,
-          r: 12,
-          fill: 'primary',
-          stroke: 'navy',
-          strokeWidth: OUTLINE,
-        },
-        {
-          type: 'circle',
-          cx: 100 + crownShift,
-          cy: 37,
-          r: 14,
-          fill: 'primary',
-          stroke: 'navy',
-          strokeWidth: OUTLINE,
-        },
-        {
-          type: 'path',
-          d: `M${100 + crownShift} 23 Q${94 + crownShift} 13 ${102 + crownShift} 10 Q${110 + crownShift} 9 ${107 + crownShift} 17`,
-          fill: 'none',
-          stroke: 'navy',
-          strokeWidth: 3,
-        },
-      ],
-    ),
-  );
+  figure.push(g('crown', [100 + earShift, 52], [...ear(-1), ...ear(1)]));
   const bodyChildren: PuffShape[] = [
     { type: 'path', d: BODY_PATH, fill: 'primary', stroke: 'navy', strokeWidth: OUTLINE },
   ];
@@ -683,8 +692,8 @@ export function composePuff(options: ComposePuffOptions = {}): PuffScene {
           cy: 130,
           rx: r1(8 * (1 - 0.5 * t)),
           ry: 5,
-          fill: 'primary',
-          opacity: 0.35,
+          fill: 'blush',
+          opacity: 0.8,
         });
       }
       face.push({
@@ -693,8 +702,8 @@ export function composePuff(options: ComposePuffOptions = {}): PuffScene {
         cy: 130,
         rx: 8,
         ry: 5,
-        fill: 'primary',
-        opacity: 0.35,
+        fill: 'blush',
+        opacity: 0.8,
       });
     }
     const eyes: PuffNode[] = [];

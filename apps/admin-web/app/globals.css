@@ -88,7 +88,7 @@ svg {
 }
 
 ::selection {
-  background: var(--sl-color-teal);
+  background: var(--sl-color-brand);
   color: var(--sl-color-ink-on-pastel);
 }
 

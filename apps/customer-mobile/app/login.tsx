@@ -15,8 +15,8 @@ import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '../src/api';
 import { useAuthStore } from '../src/auth/authStore';
+import { P } from '../src/theme/palette';
 
-const MAROON = '#A50000';
 
 function routeByRole(role: string | undefined, router: ReturnType<typeof useRouter>) {
   if (role === 'owner' || role === 'staff') {
@@ -57,7 +57,7 @@ export default function LoginScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: '#FFFFFF' }}
+      style={{ flex: 1, backgroundColor: P.surface }}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView
@@ -80,7 +80,7 @@ export default function LoginScreen() {
           <TextInput
             style={styles.input}
             placeholder="you@example.com"
-            placeholderTextColor="#B0ADA8"
+            placeholderTextColor={P.inkFaint}
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
@@ -93,7 +93,7 @@ export default function LoginScreen() {
           <TextInput
             style={styles.input}
             placeholder="••••••••"
-            placeholderTextColor="#B0ADA8"
+            placeholderTextColor={P.inkFaint}
             value={password}
             onChangeText={setPassword}
             secureTextEntry
@@ -109,7 +109,7 @@ export default function LoginScreen() {
             accessibilityRole="button"
           >
             {loading ? (
-              <ActivityIndicator color="#FFFFFF" />
+              <ActivityIndicator color={P.onAccent} />
             ) : (
               <Text style={styles.primaryBtnText}>Sign In</Text>
             )}
@@ -131,8 +131,8 @@ export default function LoginScreen() {
 
         <Text style={styles.legal}>
           By continuing you agree to our{' '}
-          <Text style={{ color: MAROON }}>Terms</Text> and{' '}
-          <Text style={{ color: MAROON }}>Privacy Policy</Text>
+          <Text style={{ color: P.accent }}>Terms</Text> and{' '}
+          <Text style={{ color: P.accent }}>Privacy Policy</Text>
         </Text>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -149,24 +149,24 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 20,
-    backgroundColor: MAROON,
+    backgroundColor: P.accentFill,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 20,
   },
   logoSymbol: {
     fontSize: 32,
-    color: '#FFFFFF',
+    color: P.onAccent,
   },
   welcome: {
     fontSize: 26,
     fontWeight: '800',
-    color: '#1E1E1C',
+    color: P.ink,
     textAlign: 'center',
   },
   sub: {
     fontSize: 15,
-    color: '#605E57',
+    color: P.inkSoft,
     textAlign: 'center',
     marginTop: 6,
     marginBottom: 32,
@@ -177,22 +177,22 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#1E1E1C',
+    color: P.ink,
     marginBottom: 8,
   },
   input: {
     borderWidth: 1.5,
-    borderColor: '#E0D8CE',
+    borderColor: P.line,
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 16,
-    color: '#1E1E1C',
-    backgroundColor: '#FAFAFA',
+    color: P.ink,
+    backgroundColor: P.bg,
     width: '100%',
   },
   primaryBtn: {
-    backgroundColor: MAROON,
+    backgroundColor: P.accentFill,
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: 'center',
@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   primaryBtnText: {
-    color: '#FFFFFF',
+    color: P.onAccent,
     fontSize: 17,
     fontWeight: '700',
   },
@@ -216,35 +216,35 @@ const styles = StyleSheet.create({
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: '#E9E3D6',
+    backgroundColor: P.surface2,
   },
   dividerText: {
-    color: '#8A8780',
+    color: P.inkFaint,
     fontSize: 14,
   },
   guestBtn: {
     width: '100%',
     borderWidth: 1.5,
-    borderColor: '#E0D8CE',
+    borderColor: P.line,
     borderRadius: 14,
     paddingVertical: 14,
     paddingHorizontal: 20,
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: P.surface,
   },
   guestText: {
-    color: MAROON,
+    color: P.accent,
     fontSize: 16,
     fontWeight: '700',
   },
   guestSub: {
-    color: '#8A8780',
+    color: P.inkFaint,
     fontSize: 12,
   },
   legal: {
     fontSize: 13,
-    color: '#8A8780',
+    color: P.inkFaint,
     textAlign: 'center',
     marginTop: 32,
     lineHeight: 18,

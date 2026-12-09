@@ -33,7 +33,7 @@ interface AppState {
 export const useAppStore = create<AppState>()(
   persist(
     (set) => ({
-      colorScheme: 'system' as AppColorScheme,
+      colorScheme: 'dark' as AppColorScheme,
       locale: DEFAULT_LOCALE,
       reducedMotion: false,
       savedSalonIds: [],

@@ -29,7 +29,7 @@ describe('admin tokens', () => {
       'danger',
       'info',
       'neutral',
-      'teal',
+      'brand',
       'coral',
     ] as const) {
       expect(contrastRatio(adminColors[key], adminColors.surface)).toBeGreaterThanOrEqual(4.5);
@@ -39,8 +39,8 @@ describe('admin tokens', () => {
 
   it('emits CSS variables and a reduced-motion override', () => {
     const css = generateAdminCss();
-    expect(css).toContain('--sl-color-bg: #31515A;');
-    expect(css).toContain('--sl-color-ink-on-pastel: #071D22;');
+    expect(css).toContain('--sl-color-bg: #0B0912;');
+    expect(css).toContain('--sl-color-ink-on-pastel: #140E24;');
     expect(css).toContain('--sl-space-4: 16px;');
     expect(css).toContain('--sl-radius-lg: 22px;');
     expect(css).toContain('--sl-shadow-md:');

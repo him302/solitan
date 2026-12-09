@@ -10,8 +10,8 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { P } from '../src/theme/palette';
 
-const MAROON = '#A50000';
 const { width: W } = Dimensions.get('window');
 
 const SLIDES = [
@@ -113,7 +113,7 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: P.surface,
     alignItems: 'center',
   },
   topBar: {
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
   },
   skipText: {
     fontSize: 15,
-    color: '#8A8780',
+    color: P.inkFaint,
     fontWeight: '500',
   },
   slide: {
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
     width: 120,
     height: 120,
     borderRadius: 36,
-    backgroundColor: '#FFF0F0',
+    backgroundColor: P.dangerSoft,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 8,
@@ -149,13 +149,13 @@ const styles = StyleSheet.create({
   headline: {
     fontSize: 28,
     fontWeight: '700',
-    color: '#1E1E1C',
+    color: P.ink,
     textAlign: 'center',
     lineHeight: 34,
   },
   body: {
     fontSize: 16,
-    color: '#605E57',
+    color: P.inkSoft,
     textAlign: 'center',
     lineHeight: 24,
   },
@@ -169,14 +169,14 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#E0D8CE',
+    backgroundColor: P.surface2,
   },
   dotActive: {
     width: 24,
-    backgroundColor: MAROON,
+    backgroundColor: P.accentFill,
   },
   cta: {
-    backgroundColor: MAROON,
+    backgroundColor: P.accentFill,
     borderRadius: 28,
     paddingHorizontal: 48,
     paddingVertical: 16,
@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     opacity: 0.85,
   },
   ctaText: {
-    color: '#FFFFFF',
+    color: P.onAccent,
     fontSize: 17,
     fontWeight: '700',
     letterSpacing: 0.3,

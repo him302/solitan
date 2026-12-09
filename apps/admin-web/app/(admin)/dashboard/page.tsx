@@ -176,12 +176,12 @@ export default function DashboardPage() {
           </Card>
         ) : (
           <div className="grid-kpi">
-            <KpiTile pastel="mint" icon="store" label="Total salons" value={o?.salons.total ?? null} loading={!o} hint="All time" />
-            <KpiTile pastel="teal" icon="check" label="Active salons" value={o?.salons.active ?? null} loading={!o} hint={o ? `${o.salons.suspended} suspended` : undefined} />
+            <KpiTile pastel="lavender" icon="store" label="Total salons" value={o?.salons.total ?? null} loading={!o} hint="All time" />
+            <KpiTile pastel="brand" icon="check" label="Active salons" value={o?.salons.active ?? null} loading={!o} hint={o ? `${o.salons.suspended} suspended` : undefined} />
             <KpiTile pastel="butter" icon="shield" label="Pending approvals" value={o?.salons.pending ?? null} loading={!o} hint="Waiting for review" />
             <KpiTile pastel="cream" icon="users" label="Customers" value={o?.customers ?? null} loading={!o} hint="Registered, all time" />
             <KpiTile pastel="sky" icon="queue" label="Queue entries" value={o?.queueEntries ?? null} loading={!o} hint={humanize(RANGE_TEXT[preset])} />
-            <KpiTile pastel="mint" icon="scissors" label="Completed services" value={o?.queueCompleted ?? null} loading={!o} hint={humanize(RANGE_TEXT[preset])} />
+            <KpiTile pastel="lavender" icon="scissors" label="Completed services" value={o?.queueCompleted ?? null} loading={!o} hint={humanize(RANGE_TEXT[preset])} />
             <KpiTile pastel="cream" icon="calendar" label="Appointments" value={o?.appointments ?? null} loading={!o} hint={o ? `${o.appointmentsCompleted} completed` : undefined} />
             <KpiTile pastel="coral" icon="flag" label="Complaints" value={o?.complaints ?? null} loading={!o} hint={humanize(RANGE_TEXT[preset])} />
           </div>

@@ -16,6 +16,7 @@ import { useMySalon } from '../../src/hooks/useMySalon';
 import { useSalonOverview } from '../../src/hooks/useReporting';
 import { useSetOwnShift } from '../../src/hooks/useStaff';
 import { useAuthStore } from '../../src/auth/authStore';
+import { P } from '../../src/theme/palette';
 
 export default function DashboardScreen() {
   const theme = useTheme();
@@ -115,16 +116,16 @@ export default function DashboardScreen() {
           <Pressable
             onPress={() => router.push('/(manage)/queue')}
             accessibilityRole="button"
-            style={{ backgroundColor: '#FFF3E0', borderRadius: 12, padding: theme.spacing.s4, borderWidth: 1.5, borderColor: '#E65100', flexDirection: 'row', alignItems: 'center', gap: 10 }}
+            style={{ backgroundColor: P.warningSoft, borderRadius: 12, padding: theme.spacing.s4, borderWidth: 1.5, borderColor: P.warning, flexDirection: 'row', alignItems: 'center', gap: 10 }}
           >
             <Text style={{ fontSize: 22 }}>⚠️</Text>
             <View style={{ flex: 1 }}>
-              <Text style={{ color: '#E65100', fontWeight: '700', fontSize: 14 }}>Queue not activated</Text>
-              <Text style={{ color: '#BF360C', fontSize: 13, marginTop: 2 }}>
+              <Text style={{ color: P.warning, fontWeight: '700', fontSize: 14 }}>Queue not activated</Text>
+              <Text style={{ color: P.warning, fontSize: 13, marginTop: 2 }}>
                 Your salon is open but the queue is {salon.queueStatus}. Tap to manage the queue.
               </Text>
             </View>
-            <Text style={{ color: '#E65100', fontSize: 18 }}>›</Text>
+            <Text style={{ color: P.warning, fontSize: 18 }}>›</Text>
           </Pressable>
         )}
 

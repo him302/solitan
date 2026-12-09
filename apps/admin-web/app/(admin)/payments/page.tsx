@@ -106,7 +106,7 @@ export default function PaymentsPage() {
       {totals.length > 0 ? (
         <section aria-label="Totals for loaded records" className="summary-strip">
           {totals.map(([currency, t]) => (
-            <div key={currency} className="summary-chip" style={{ background: "var(--sl-color-mint)" }}>
+            <div key={currency} className="summary-chip" style={{ background: "var(--sl-color-lavender)" }}>
               <p className="summary-chip__value">{formatMoney(t.paid, currency)}</p>
               <p className="summary-chip__label">Paid, in the {t.count} loaded record{t.count === 1 ? '' : 's'}</p>
             </div>

@@ -19,9 +19,8 @@ import { useAppStore } from '../../src/stores/appStore';
 import { formatDistanceMeters } from '../../src/services/location.service';
 import { PuffMascot, PUFF_MESSAGES, usePuffMessage } from '@soliton/ui';
 import { ApiError } from '@soliton/api-client';
+import { P } from '../../src/theme/palette';
 
-const MAROON = '#A50000';
-const BG = '#FAFAFA';
 
 function greeting(): string {
   const h = new Date().getHours();
@@ -44,15 +43,15 @@ function WaitBadge({ salon }: { salon: DiscoverySalonDto }) {
   const isAvailNow = isOpen && q.available && (q.etaMinutes === null || q.etaMinutes <= 5);
   const isClosed = salon.openState === 'closed' || salon.openState === 'unconfigured';
 
-  const bg = isClosed ? '#F0F0F0'
-    : isAvailNow ? '#E8F5E9'
-    : q.available && q.etaMinutes !== null && q.etaMinutes > 30 ? '#FFF0F0'
-    : '#FFF8E1';
+  const bg = isClosed ? P.surface2
+    : isAvailNow ? P.successSoft
+    : q.available && q.etaMinutes !== null && q.etaMinutes > 30 ? P.dangerSoft
+    : P.warningSoft;
 
-  const color = isClosed ? '#8A8780'
-    : isAvailNow ? '#1B7A38'
-    : q.available && q.etaMinutes !== null && q.etaMinutes > 30 ? '#B32430'
-    : '#7A5500';
+  const color = isClosed ? P.inkFaint
+    : isAvailNow ? P.success
+    : q.available && q.etaMinutes !== null && q.etaMinutes > 30 ? P.danger
+    : P.warning;
 
   const label = isClosed ? 'Closed'
     : !isOpen ? 'Closed'
@@ -250,14 +249,14 @@ export default function DiscoverScreen() {
                 <TextInput
                   style={styles.searchInput}
                   placeholder="Search salons, services..."
-                  placeholderTextColor="#B0ADA8"
+                  placeholderTextColor={P.inkFaint}
                   value={query}
                   onChangeText={setQuery}
                   returnKeyType="search"
                 />
                 {query.length > 0 && (
                   <Pressable onPress={() => setQuery('')} hitSlop={8}>
-                    <Text style={{ fontSize: 16, color: '#8A8780' }}>✕</Text>
+                    <Text style={{ fontSize: 16, color: P.inkFaint }}>✕</Text>
                   </Pressable>
                 )}
               </View>
@@ -309,7 +308,7 @@ export default function DiscoverScreen() {
             <View style={styles.emptyState}>
               <PuffMascot state="searching" size="medium" />
               <Text style={styles.emptyBody}>{PUFF_MESSAGES['customer.searching'].text}</Text>
-              <ActivityIndicator size="small" color={MAROON} />
+              <ActivityIndicator size="small" color={P.accent} />
             </View>
           ) : isError ? (
             <View style={styles.emptyState}>
@@ -342,7 +341,7 @@ export default function DiscoverScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: BG,
+    backgroundColor: P.bg,
   },
   puffRow: {
     paddingHorizontal: 20,
@@ -362,24 +361,24 @@ const styles = StyleSheet.create({
   greeting: {
     fontSize: 22,
     fontWeight: '700',
-    color: '#1E1E1C',
+    color: P.ink,
   },
   greetingSub: {
     fontSize: 14,
-    color: '#605E57',
+    color: P.inkSoft,
     marginTop: 2,
   },
   locationChip: {
     borderWidth: 1,
-    borderColor: '#E0D8CE',
+    borderColor: P.line,
     borderRadius: 20,
     paddingHorizontal: 12,
     paddingVertical: 6,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: P.surface,
   },
   locationText: {
     fontSize: 13,
-    color: MAROON,
+    color: P.accent,
     fontWeight: '600',
   },
   searchRow: {
@@ -389,15 +388,15 @@ const styles = StyleSheet.create({
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: P.surface,
     borderRadius: 16,
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderWidth: 1,
-    borderColor: '#E9E3D6',
+    borderColor: P.line,
     gap: 10,
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: P.ink,
     shadowOpacity: 0.04,
     shadowRadius: 8,
   },
@@ -407,7 +406,7 @@ const styles = StyleSheet.create({
   searchInput: {
     flex: 1,
     fontSize: 16,
-    color: '#1E1E1C',
+    color: P.ink,
   },
   smartSection: {
     marginBottom: 4,
@@ -423,25 +422,25 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#1B7A38',
+    backgroundColor: P.success,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1E1E1C',
+    color: P.ink,
   },
   resultCount: {
     fontSize: 13,
-    color: '#8A8780',
+    color: P.inkFaint,
   },
   card: {
     marginHorizontal: 20,
     marginBottom: 16,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: P.surface,
     borderRadius: 20,
     overflow: 'hidden',
     elevation: 3,
-    shadowColor: '#000',
+    shadowColor: P.ink,
     shadowOpacity: 0.07,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },
@@ -455,7 +454,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   cardImagePlaceholder: {
-    backgroundColor: '#F0EDE8',
+    backgroundColor: P.surface2,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -480,7 +479,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   ratingText: {
-    color: '#FFFFFF',
+    color: P.onAccent,
     fontSize: 12,
     fontWeight: '700',
   },
@@ -495,7 +494,7 @@ const styles = StyleSheet.create({
   salonName: {
     fontSize: 17,
     fontWeight: '700',
-    color: '#1E1E1C',
+    color: P.ink,
     flex: 1,
     marginRight: 8,
   },
@@ -518,26 +517,26 @@ const styles = StyleSheet.create({
   },
   tagsText: {
     fontSize: 13,
-    color: '#8A8780',
+    color: P.inkFaint,
     marginTop: 4,
   },
   distText: {
     fontSize: 13,
-    color: '#8A8780',
+    color: P.inkFaint,
   },
   queueInfo: {
     fontSize: 12,
-    color: '#8A8780',
+    color: P.inkFaint,
   },
   viewBtn: {
     marginTop: 14,
-    backgroundColor: MAROON,
+    backgroundColor: P.accentFill,
     borderRadius: 12,
     paddingVertical: 12,
     alignItems: 'center',
   },
   viewBtnText: {
-    color: '#FFFFFF',
+    color: P.onAccent,
     fontWeight: '700',
     fontSize: 15,
   },
@@ -552,21 +551,21 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1E1E1C',
+    color: P.ink,
   },
   emptyBody: {
     fontSize: 14,
-    color: '#8A8780',
+    color: P.inkFaint,
   },
   retryBtn: {
     marginTop: 8,
-    backgroundColor: MAROON,
+    backgroundColor: P.accentFill,
     borderRadius: 20,
     paddingHorizontal: 28,
     paddingVertical: 12,
   },
   retryText: {
-    color: '#FFFFFF',
+    color: P.onAccent,
     fontWeight: '700',
     fontSize: 15,
   },

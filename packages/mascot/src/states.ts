@@ -144,7 +144,7 @@ export const PUFF_STATE_SPECS: Readonly<Record<PuffState, PuffStateSpec>> = {
   happy: {
     pose: 'standing',
     expression: 'happy',
-    prop: 'none',
+    prop: 'heart',
     motion: 'bounce',
     tone: 'positive',
     blinks: false,

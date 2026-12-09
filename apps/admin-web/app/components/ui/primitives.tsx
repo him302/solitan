@@ -75,7 +75,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
 // ── Card ────────────────────────────────────────────────────────────────────
 
-export type Pastel = 'mint' | 'cream' | 'coral' | 'sky' | 'butter' | 'teal';
+export type Pastel = 'lavender' | 'cream' | 'coral' | 'sky' | 'butter' | 'brand';
 
 export interface CardProps extends HTMLAttributes<HTMLElement> {
   pastel?: Pastel;
@@ -296,7 +296,7 @@ export function KpiTile({
   value,
   hint,
   icon,
-  pastel = 'mint',
+  pastel = 'lavender',
   loading,
 }: {
   label: string;

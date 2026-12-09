@@ -205,7 +205,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--l:${P.light};--p:${P.primary};--r:${P.royal};--n:${P.navy}}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--n);background:#F5F8FF}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--n);background:#F7F4FF}
 header{background:var(--p);color:#fff;padding:48px 6vw;display:flex;gap:32px;align-items:center;flex-wrap:wrap;border-radius:0 0 40px 40px}
 header h1{font-size:56px;line-height:1;margin:0;font-weight:800;letter-spacing:-.02em}header p{margin:8px 0 0;max-width:52ch;opacity:.92}
 header .hero{width:220px;height:220px;background:var(--l);border-radius:48px}
@@ -213,17 +213,17 @@ main{padding:24px 6vw 64px;max-width:1280px;margin:auto}
 h2{font-size:22px;margin:48px 0 12px}h2 small{font-weight:400;opacity:.7;font-size:14px;margin-left:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .grid.big{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-figure{margin:0;background:#fff;border-radius:24px;padding:12px;border:1px solid #DCE6FB}
+figure{margin:0;background:#fff;border-radius:24px;padding:12px;border:1px solid #E4DCFA}
 .art{aspect-ratio:1}figcaption{text-align:center;font-size:13px;font-weight:600;margin-top:4px}
-.grid-bg .art{background-image:linear-gradient(#E3EBFB 1px,transparent 1px),linear-gradient(90deg,#E3EBFB 1px,transparent 1px);background-size:16px 16px;border-radius:14px}
-.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.sw{border-radius:24px;height:150px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end}.sw span{font-family:ui-monospace,monospace}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.rules div{background:#fff;border-radius:24px;padding:18px 20px;border:1px solid #DCE6FB}.rules h3{margin:0 0 6px;font-size:16px}
-.small{display:flex;gap:18px;align-items:end;background:#fff;border-radius:24px;padding:18px;border:1px solid #DCE6FB}
+.grid-bg .art{background-image:linear-gradient(#ECE6FC 1px,transparent 1px),linear-gradient(90deg,#ECE6FC 1px,transparent 1px);background-size:16px 16px;border-radius:14px}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}.sw{border-radius:24px;height:150px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end}.sw span{font-family:ui-monospace,monospace}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.rules div{background:#fff;border-radius:24px;padding:18px 20px;border:1px solid #E4DCFA}.rules h3{margin:0 0 6px;font-size:16px}
+.small{display:flex;gap:18px;align-items:end;background:#fff;border-radius:24px;padding:18px;border:1px solid #E4DCFA}
 </style></head><body>
-<header><div class="hero">${inline('static/puff-main.svg')}</div><div><h1>PUFF</h1><p><b>The Soliton mascot.</b> A round, fluffy, curious companion with a three-puff cloud crown, a soft face patch and big navy eyes. Friendly, calm and helpful — it tells people what is really happening, never more.</p></div></header>
+<header><div class="hero">${inline('static/puff-main.svg')}</div><div><h1>PUFF</h1><p><b>The Soliton mascot.</b> A round, fluffy, curious companion with soft rounded ears, a lavender face patch, big glossy eyes and rosy cheeks. Friendly, calm and helpful — it tells people what is really happening, never more.</p></div></header>
 <main>
 <h2>Colour palette</h2>
-<div class="palette">${swatch('Light blue', P.light, P.navy)}${swatch('Primary blue', P.primary, '#fff')}${swatch('Royal blue', P.royal, '#fff')}${swatch('Deep navy', P.navy, '#fff')}</div>
+<div class="palette">${swatch('Lavender', P.light, P.navy)}${swatch('Violet fur', P.primary, '#fff')}${swatch('Royal violet', P.royal, '#fff')}${swatch('Deep violet', P.navy, '#fff')}${swatch('Blush', P.blush, P.navy)}${swatch('Gold', P.gold, P.navy)}${swatch('Heart pink', P.pink, '#fff')}</div>
 <h2>Turnaround <small>front · three-quarter · side · back</small></h2>
 <div class="grid big grid-bg">${Object.keys(VIEWS)
   .map((v) => cell(`views/puff-view-${v}.svg`, v))
@@ -245,7 +245,7 @@ figure{margin:0;background:#fff;border-radius:24px;padding:12px;border:1px solid
 <div class="small" style="margin-top:14px">${[96, 64, 40, 24, 16].map((s) => `<div style="width:${s}px;height:${s}px">${inline('icons/puff-icon-avatar.svg')}</div>`).join('')}<span>Silhouette holds down to 16 px.</span></div>
 <h2>Usage rules</h2>
 <div class="rules">
-<div><h3>Always</h3>Use the four palette colours exactly. Keep the navy outline, the three-puff crown and the two eye highlights — they are what make Puff recognisable.</div>
+<div><h3>Always</h3>Use the palette colours exactly; gold and pink only for sparkles, hearts and cheeks. Keep the deep-violet outline, the rounded ears, the white eyes with two highlights and the blush — they are what make Puff recognisable.</div>
 <div><h3>Never</h3>Stretch, recolour, add other characters' features (cat ears, beaks, tails), outline in black, or put Puff on a busy photo.</div>
 <div><h3>Truthful</h3>Puff only reacts to real events. No invented queue updates, no confirmation before the backend confirms, no payment announcements.</div>
 <div><h3>Calm</h3>One Puff per screen. Non-essential messages are dismissible and rate-limited; essential ones (your turn, errors, offline) always show.</div>
