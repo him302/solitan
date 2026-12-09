@@ -32,8 +32,11 @@ Most of the checklist was already done in earlier commits. This report says what
 | `metro.config.js` block list used `\/`, which never matches Windows paths, so it blocked nothing; manual `watchFolders` duplicated what Expo does by itself | Replaced with Expo's default monorepo config plus a block list that works on Windows and POSIX |
 | Leftover `apps/salon-mobile/` folder (untracked build output) | Deleted |
 | Root cause of the migration errors found (see 3.1) | Diagnosed; needs the founder step below |
+| Admin login page printed the seeded admin password in **every** build | Shown only outside production; checked that the production build contains no trace of it |
+| Seed would plant shared-password accounts in any database | Seed refuses to run with `NODE_ENV=production` |
+| CI set `RUN_DB_TESTS=1`, but turbo's strict env mode dropped it, so the 18 database tests were **always skipped** | Added to `turbo.json` `test.env`. Running them exposed a cleanup bug in `auth.e2e-spec.ts` (FK on refresh tokens), now fixed. CI now runs all 26 API suites against real PostGIS: **324/324 pass, 0 skipped**, and all 10 migrations and the seed apply cleanly. |
 
-**Checks run:** typecheck passes; mobile 36/36 tests (29 existing + 7 new); API 306 passed, 18 skipped (the skipped ones need a PostGIS database).
+**Checks run:** typecheck passes; mobile 36/36 tests; API 324/324 in CI including all database tests against PostGIS (locally the 18 database tests skip until PostGIS is installed, see 3.1).
 
 ## 3. Founder tasks (cannot be done from code)
 
