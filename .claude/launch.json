@@ -2,6 +2,18 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "api",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "api", "start:dev"],
+      "port": 3000
+    },
+    {
+      "name": "admin-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "admin-web", "dev"],
+      "port": 3001
+    },
+    {
       "name": "customer-mobile",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [

@@ -14,12 +14,13 @@ const config: ExpoConfig = {
   android: {
     package: 'com.soliton.customer',
     versionCode: 1,
-    // IMPORTANT: on an Android emulator use 10.0.2.2 instead of localhost.
-    // Set EXPO_PUBLIC_API_BASE_URL=http://10.0.2.2:3000 in apps/customer-mobile/.env
+    // The API URL is worked out at runtime in src/env.ts (Metro host → 10.0.2.2 → localhost).
+    // Set EXPO_PUBLIC_API_BASE_URL only to override it (production, tunnel).
   },
   plugins: ['expo-router', 'expo-localization', 'expo-secure-store'],
   extra: {
-    apiBaseUrl: process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://localhost:3000',
+    // Left undefined unless explicitly set, so src/env.ts can detect the dev machine's IP.
+    apiBaseUrl: process.env.EXPO_PUBLIC_API_BASE_URL || undefined,
   },
 };
 

@@ -1,23 +1,18 @@
 const { getDefaultConfig } = require('expo/metro-config');
-const path = require('path');
 
-const projectRoot = __dirname;
-const workspaceRoot = path.resolve(projectRoot, '../..');
+// Expo's default config detects the pnpm workspace on its own (watch folders and
+// node_modules lookup), so no manual watchFolders / nodeModulesPaths here.
+const config = getDefaultConfig(__dirname);
 
-const config = getDefaultConfig(projectRoot);
-
-config.watchFolders = [workspaceRoot];
-config.resolver.nodeModulesPaths = [
-  path.resolve(projectRoot, 'node_modules'),
-  path.resolve(workspaceRoot, 'node_modules'),
-];
+// Keep Metro away from the other apps and their build output. `[\\/]` matches both
+// Windows and POSIX path separators — a plain `\/` never matches on Windows, which
+// left the old block list doing nothing.
+const sep = '[\\\\/]';
+const blocked = ['apps' + sep + 'api', 'apps' + sep + 'admin-web', 'apps' + sep + 'salon-mobile', 'infra', '\\.git'];
 
 config.resolver.blockList = [
-  /apps\/api\/.*/,
-  /apps\/admin-web\/.*/,
-  /apps\/salon-mobile\/.*/,
-  /\.git\/.*/,
-  /infra\/.*/,
+  ...[].concat(config.resolver.blockList ?? []),
+  ...blocked.map((dir) => new RegExp(sep + dir + sep + '.*')),
 ];
 
 module.exports = config;
