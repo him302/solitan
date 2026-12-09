@@ -35,7 +35,10 @@ dbDescribe('auth (e2e, requires PostgreSQL)', () => {
   });
 
   afterAll(async () => {
-    await prisma.user.deleteMany({ where: { OR: [{ email }, { phone }] } });
+    const testUsers = { OR: [{ email }, { phone }] };
+    // Logins in these tests issue refresh tokens; they reference the user, so go first.
+    await prisma.refreshToken.deleteMany({ where: { user: testUsers } });
+    await prisma.user.deleteMany({ where: testUsers });
     await prisma.$disconnect();
     await app.close();
   });
