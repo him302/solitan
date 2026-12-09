@@ -17,6 +17,7 @@
     "test": {
       "dependsOn": ["^build"],
       "outputs": [],
+      "env": ["RUN_DB_TESTS"],
       "passThroughEnv": [
         "DATABASE_URL",
         "REDIS_URL",
