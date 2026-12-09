@@ -196,7 +196,7 @@ export default function SalonAppointmentsScreen() {
           keyExtractor={(a) => a.id}
           contentContainerStyle={{ paddingHorizontal: theme.spacing.s4, paddingTop: theme.spacing.s3, paddingBottom: insets.bottom + theme.spacing.s5 }}
           renderItem={renderAppt}
-          refreshControl={<RefreshControl refreshing={isFetching} onRefresh={refetch} tintColor={theme.colors.accent} />}
+          refreshControl={<RefreshControl refreshing={isFetching} onRefresh={() => void refetch()} tintColor={theme.colors.accent} />}
         />
       )}
     </View>

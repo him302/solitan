@@ -6,7 +6,7 @@ import {
   Text,
   View,
   StyleSheet,
-  ViewToken,
+  type ListViewToken,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -41,7 +41,7 @@ export default function OnboardingScreen() {
   const [current, setCurrent] = useState(0);
   const flatRef = useRef<FlatList>(null);
 
-  const onViewRef = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
+  const onViewRef = useRef(({ viewableItems }: { viewableItems: ListViewToken[] }) => {
     if (viewableItems[0]) setCurrent(viewableItems[0].index ?? 0);
   });
 

@@ -59,17 +59,20 @@ Pick one (both free):
 
 Afterwards, test nearby search: open the app, allow location, and check that seeded salons appear.
 
-### 3.2 Expo SDK decision — likely cause of the QR code crashes ⚠️
+### 3.2 Expo SDK — ✅ resolved: upgraded to SDK 58
 
-`node_modules` does **not** match the committed lockfile. The lockfile is consistently SDK 57 (`expo 57.0.26`, RN 0.86.3). What is installed is a mix: `expo 58.0.23` and `expo-router 58` on top of SDK 57's React Native 0.86.3. SDK 58 needs RN 0.88. Expo Go can crash or ignore code changes with a mixed install like this. The founder decides which SDK to use (see the open question in the session). Then:
-- **SDK 57:** `pnpm install --frozen-lockfile` resets `node_modules` to match the lockfile. Works only if your Expo Go supports SDK 57; otherwise use a development build (`eas build --profile development`, free tier).
-- **SDK 58:** `npx expo install --fix` in `apps/customer-mobile`. This upgrades RN to 0.88, gesture-handler to 3.x, Jest 30 and TS 6, then everything must be re-tested.
+`node_modules` was a mix of SDK 58 `expo` and SDK 57's React Native 0.86, which did not match the lockfile. This was the likely cause of the QR code crashes. The founder's Expo Go supports SDK 58, so the app was upgraded to it:
+- Expo 58.1.2, React Native 0.88.1, React 19.3.0 (admin-web moved to 19.3 too, so only one React is installed), gesture-handler 3.3, reanimated 4.7.1 with `react-native-worklets` now listed explicitly.
+- TypeScript 5.6 and Jest 29 stay as the shared monorepo tooling. `expo.install.exclude` in `apps/customer-mobile/package.json` tells Expo's version check to skip them.
+- Code fixes for RN 0.88 types: `ScrollViewInstance` ref (`app/assistant.tsx`), `ListViewToken` (`app/onboarding.tsx`), `onRefresh` return type (`app/(manage)/appointments.tsx`).
+- Verified: `expo install --check` is clean, the Android bundle builds (`expo export`), the dev server reports SDK 58.0.0, and typecheck and all tests pass.
 
 ### 3.3 Running the app on a phone
 1. Start the API (`pnpm --filter api start:dev`, about 50 s to boot).
 2. `pnpm --filter customer-mobile exec expo start --clear`.
 3. Phone on the **same Wi-Fi** as the PC → scan the QR code. The API address is picked up automatically.
 4. If Windows Firewall asks, allow Node.js on **private** networks. The phone must reach ports 8081 and 3000.
+   - This PC also has an Ethernet address (172.16.x). If the QR code shows that address instead of the Wi-Fi one, the phone can't reach it. Either type `exp://<Wi-Fi IP>:8081` into Expo Go, or start Expo with `$env:REACT_NATIVE_PACKAGER_HOSTNAME="<Wi-Fi IP>"` set.
 5. Make a small text change and confirm it appears on the phone.
 
 ### 3.4 Accounts and test data
