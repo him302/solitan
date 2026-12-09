@@ -83,6 +83,13 @@ const COORDS = {
 const DEV_PASSWORD = 'Passw0rd!dev';
 
 async function main(): Promise<void> {
+  // The seed creates an admin and owners that all share DEV_PASSWORD. Refuse to plant
+  // those accounts in a production database.
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error(
+      'Refusing to seed: NODE_ENV=production. The seed creates accounts with a shared dev password.',
+    );
+  }
   const passwordHash = await hash(DEV_PASSWORD);
 
   // === Users ===

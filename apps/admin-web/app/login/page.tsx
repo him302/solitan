@@ -74,9 +74,12 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <p style={{ color: 'var(--color-ink-soft)', fontSize: 13, marginTop: 16 }}>
-        Dev credentials: admin@soliton.local / Passw0rd!dev
-      </p>
+      {/* Local-development hint only; Next.js strips this from production builds. */}
+      {process.env.NODE_ENV !== 'production' && (
+        <p style={{ color: 'var(--color-ink-soft)', fontSize: 13, marginTop: 16 }}>
+          Dev credentials: admin@soliton.local / Passw0rd!dev
+        </p>
+      )}
     </main>
   );
 }
