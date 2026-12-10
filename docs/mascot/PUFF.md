@@ -1,11 +1,12 @@
 # Puff — the Soliton mascot
 
-Puff is a round, fluffy lavender-violet puffball with soft rounded ears, a wide light
-face patch, big glossy eyes (white with a deep-violet iris and two highlights), rosy cheeks,
+Puff is a round, fluffy leaf-green puffball with soft rounded ears, a wide mint
+face patch, big glossy eyes (white with a deep-green iris and two highlights), rosy cheeks,
 mitten hands and stubby feet.
 
-The style follows the purple sticker-sheet reference the founder supplied: violet fur,
-lavender face, blush, gold sparkles and pink hearts. Puff is drawn from Soliton's own
+The style follows the sticker-sheet reference the founder supplied (blush, gold sparkles and
+pink hearts); the colours were moved from purple to green to match the app's green-on-white
+theme. Puff is drawn from Soliton's own
 geometry; it is not a trace or copy of that artwork, and it borrows no Duolingo assets or
 branding. Lessons taken from Duolingo's Duo are behavioural only: one consistent voice,
 simple animatable shapes, micro-interactions as brand communication. Puff never uses
@@ -29,10 +30,10 @@ palette, turnaround, poses, expressions, states, line art, illustrations, icons 
 
 | Token   | Hex       | Used for                           |
 | ------- | --------- | ---------------------------------- |
-| light   | `#E7DEFF` | Face patch, inner ears, fur sheen  |
-| primary | `#8C6BF0` | Fur (the colour people remember)   |
-| royal   | `#6B4AD6` | Feet, accents, prop details        |
-| navy    | `#2C1A6E` | Outline, iris, mouth (deep violet) |
+| light   | `#E2F5E8` | Face patch, inner ears, fur sheen  |
+| primary | `#5DBB7E` | Fur (the colour people remember)   |
+| royal   | `#2F7A4F` | Feet, accents, prop details        |
+| navy    | `#173B27` | Outline, iris, mouth (deep forest) |
 | blush   | `#F7A3C9` | Cheeks                             |
 | gold    | `#F6C443` | Sparkles, confetti (sparingly)     |
 | pink    | `#EF4F98` | Hearts, tongue                     |
@@ -40,11 +41,11 @@ palette, turnaround, poses, expressions, states, line art, illustrations, icons 
 **Proportions** (viewBox 200 × 200; the source of truth is `packages/mascot/src/art/compose.ts`):
 
 - Body: scalloped ellipse of 68 × 62 with 18 fur bumps, centred at (100, 114).
-- Ears: two soft rounded ears with lavender inners. With the scalloped fur they make the silhouette.
+- Ears: two soft rounded ears with mint inners. With the scalloped fur they make the silhouette.
 - Face patch: ellipse of 48 × 38 at (100, 118). Eyes sit at y = 108, 40 apart.
-- Eyes: white sclera of 15 × 17.5 with a deep-violet iris (80%) that carries the gaze, plus
+- Eyes: white sclera of 15 × 17.5 with a deep-green iris (80%) that carries the gaze, plus
   a large highlight top-right and a small one bottom-left.
-- Deep-violet outline of 3.5 on the body, ears, hands and feet.
+- Deep-green outline of 3.5 on the body, ears, hands and feet.
 
 **Always**: use the exact palette, and keep the ears, the outline, the white eyes with both highlights and the blush.
 **Never**: stretch, recolour, add other characters' features (ears, beak, tail), or place
@@ -212,7 +213,7 @@ Run `pnpm --filter @soliton/mascot build && pnpm --filter @soliton/mascot assets
 | `expressions/`   | `puff-expression-<name>.svg` ×15                                            |
 | `poses/`         | `puff-pose-<name>.svg` ×9                                                   |
 | `views/`         | front, three-quarter, side, back                                            |
-| `line/`          | deep-violet line art for every state                                        |
+| `line/`          | deep-green line art for every state                                         |
 | `illustrations/` | welcome, waiting, celebration, error, offline, owner-dashboard, admin-empty |
 | `icons/`         | `puff-icon-app.svg`, `puff-icon-mono.svg`, `puff-icon-avatar.svg`           |
 

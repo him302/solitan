@@ -1,15 +1,15 @@
 import type { PuffPaint } from './types';
 
-/** Puff brand palette (lavender-violet). Use these exact values everywhere Puff appears. */
+/** Puff brand palette (fresh leaf green, matching the app). Use these exact values everywhere. */
 export const PUFF_PALETTE = {
   /** Face patch, inner ears, fur sheen. */
-  light: '#E7DEFF',
+  light: '#E2F5E8',
   /** Fur. The colour people remember. */
-  primary: '#8C6BF0',
+  primary: '#5DBB7E',
   /** Feet, shading, accents. */
-  royal: '#6B4AD6',
-  /** Outline, eyes, mouth (deep violet, never pure black). */
-  navy: '#2C1A6E',
+  royal: '#2F7A4F',
+  /** Outline, iris, mouth (deep forest green, never pure black). */
+  navy: '#173B27',
   white: '#FFFFFF',
   /** Cheek blush. */
   blush: '#F7A3C9',
@@ -22,7 +22,7 @@ export const PUFF_PALETTE = {
 /**
  * Rendering variants.
  * - `color`: the full-colour character (default).
- * - `line`: deep-violet line art on white, for print, sketches and the design sheet.
+ * - `line`: deep-green line art on white, for print, sketches and the design sheet.
  * - `mono`: for a coloured app icon / dark UI.
  */
 export type PuffVariant = 'color' | 'line' | 'mono';
