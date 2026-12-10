@@ -1,73 +1,81 @@
 /**
- * Admin web tokens — "Calm Momentum" for the Soliton admin console.
+ * Admin web tokens for the Soliton admin console: fresh green on white.
  *
- * The mobile apps keep the warm light palette in `./index`. The admin console uses a
- * calmer, darker system: a near-black page, violet-tinted panels and soft pastel cards that
- * float on top. Every value the admin app styles with lives here and is emitted as CSS
- * custom properties by {@link generateAdminCss}, so components never hard-code colours,
- * spacing, radii or shadows.
+ * A light page, white panels, soft green-tinted rows and one confident green for primary
+ * actions (white text on it). Pastel cards stay as calm accents. Every value the admin app
+ * styles with lives here and is emitted as CSS custom properties by
+ * {@link generateAdminCss}, so components never hard-code colours, spacing, radii or shadows.
  */
 
 export const adminColors = {
-  /** Page background (near-black with a violet cast). */
-  bg: '#0B0912',
+  /** Page background (very light green-grey). */
+  bg: '#F4F6F5',
   /** Slightly deeper wash used behind the main column on wide screens. */
-  bgDeep: '#07060C',
+  bgDeep: '#EDF1EE',
   /** Panels (sidebar, header, tables). */
-  surface: '#15111F',
+  surface: '#FFFFFF',
   /** Secondary panel / raised row. */
-  surface2: '#1D1829',
+  surface2: '#F4F7F5',
   /** Tertiary panel / hover. */
-  surface3: '#282138',
-  /** Hairlines on dark surfaces. */
-  line: '#2E2742',
-  lineStrong: '#4B3F6B',
+  surface3: '#E9EFEB',
+  /** Hairlines. */
+  line: '#E2E8E4',
+  lineStrong: '#C5D0C9',
 
-  /** Primary text on dark surfaces and on the page. */
-  ink: '#F6F3FF',
-  /** Secondary text on dark surfaces. */
-  inkMuted: '#B8AFD3',
-  /** Text that sits on pastel cards and filled buttons. */
-  inkOnPastel: '#140E24',
+  /** Primary text on panels and the page. */
+  ink: '#18211C',
+  /** Secondary text on panels. */
+  inkMuted: '#5E6B63',
+  /** Text that sits on pastel cards. */
+  inkOnPastel: '#18211C',
   /** Secondary text on pastel cards. */
-  inkOnPastelMuted: '#3A2E5A',
+  inkOnPastelMuted: '#46534B',
 
-  /** Brand violet: primary buttons, active nav, focus accents. */
-  brand: '#A98BFA',
-  brandStrong: '#C3B2FD',
-  lavender: '#DCD0FF',
-  coral: '#F49AC1',
-  coralStrong: '#F7B4D2',
-  cream: '#EFE9FF',
-  sky: '#BAC8FF',
-  butter: '#F6D37A',
+  /** Brand green: primary buttons, active nav, selected segments (white text on it). */
+  brand: '#2F7A4F',
+  /** Darker green for green text and links on white. */
+  brandStrong: '#25643F',
+  /** Text and icons on a brand-green fill. */
+  onBrand: '#FFFFFF',
+  /** Pale green pastel (key kept as "lavender" so existing classes keep working). */
+  lavender: '#E3F1E8',
+  coral: '#FCE4DC',
+  coralStrong: '#F7C9B9',
+  cream: '#F6F4EC',
+  sky: '#E1EDF7',
+  butter: '#FBF0CF',
+  /** Rating stars (graphic, not text). */
+  star: '#D99A1E',
 
-  /** Status colours, tuned for text on dark surfaces (all >= 4.5:1 on `surface`). */
-  success: '#86E0A8',
-  warning: '#F4C66B',
-  danger: '#F79AAE',
-  info: '#B3C2FF',
-  neutral: '#B8AFD3',
+  /** Status colours, tuned for text on white panels (all >= 4.5:1 on `surface`). */
+  success: '#1F7A38',
+  warning: '#8A5300',
+  danger: '#B3261E',
+  info: '#1F56C4',
+  neutral: '#5E6B63',
 
-  /** Focus ring — high contrast against both dark panels and pastel cards. */
-  focus: '#E9DEFF',
-  focusOnPastel: '#140E24',
+  /** Focus ring — high contrast against white panels, pastel cards and the green fill. */
+  focus: '#1D5C39',
+  focusOnPastel: '#18211C',
 
   /** Scrim behind dialogs and drawers. */
-  scrim: 'rgba(5, 3, 10, 0.76)',
+  scrim: 'rgba(16, 24, 20, 0.45)',
 } as const;
 
 export type AdminColorKey = keyof typeof adminColors;
 
 /**
- * Categorical chart series, in fixed order (never cycled). Validated on the dark panel
+ * Categorical chart series, in fixed order (never cycled). Validated on the white panel
  * surface for lightness band, chroma, colour-vision-deficiency separation (adjacent
  * pairs, deltaE >= 8) and >= 3:1 contrast. Series 1 is always the primary measure.
  */
-export const adminChartSeries = ['#8B5CF6', '#2AA39D', '#C29028', '#E0628F'] as const;
+export const adminChartSeries = ['#2F7A4F', '#3B6FD4', '#C2780A', '#C2457E'] as const;
 
-/** Pastel card fills. Text on these always uses `inkOnPastel`. */
-export const adminPastels = ['lavender', 'cream', 'coral', 'sky', 'butter', 'brand'] as const;
+/**
+ * Pastel card fills. Text on these always uses `inkOnPastel`. (The green `brand` card is
+ * a solid fill instead, with `onBrand` text.)
+ */
+export const adminPastels = ['lavender', 'cream', 'coral', 'sky', 'butter'] as const;
 export type AdminPastel = (typeof adminPastels)[number];
 
 /** 4px spacing scale. */
@@ -98,11 +106,11 @@ export const adminRadius = {
 /** Layered, soft shadows for the floating-card look. */
 export const adminShadow = {
   none: 'none',
-  sm: '0 1px 2px rgba(3, 14, 17, 0.28), 0 2px 6px rgba(3, 14, 17, 0.18)',
-  md: '0 4px 10px rgba(3, 14, 17, 0.26), 0 12px 28px rgba(3, 14, 17, 0.22)',
-  lg: '0 10px 24px rgba(3, 14, 17, 0.30), 0 28px 60px rgba(3, 14, 17, 0.30)',
+  sm: '0 1px 2px rgba(16, 24, 20, 0.06), 0 2px 6px rgba(16, 24, 20, 0.05)',
+  md: '0 4px 10px rgba(16, 24, 20, 0.06), 0 12px 28px rgba(16, 24, 20, 0.08)',
+  lg: '0 10px 24px rgba(16, 24, 20, 0.08), 0 28px 60px rgba(16, 24, 20, 0.12)',
   /** Stacked "floating card" offset used behind hero cards. */
-  float: '0 18px 40px rgba(3, 14, 17, 0.34), 0 2px 0 rgba(255, 255, 255, 0.04) inset',
+  float: '0 18px 40px rgba(16, 24, 20, 0.10), 0 2px 0 rgba(255, 255, 255, 0.6) inset',
 } as const;
 
 export interface AdminTypeStyle {

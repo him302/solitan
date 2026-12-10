@@ -88,7 +88,7 @@
 
 .nav__link[aria-current='page'] {
   background: var(--sl-color-brand);
-  color: var(--sl-color-ink-on-pastel);
+  color: var(--sl-color-on-brand);
   box-shadow: var(--sl-shadow-sm);
 }
 

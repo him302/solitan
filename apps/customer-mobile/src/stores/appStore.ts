@@ -39,7 +39,7 @@ interface AppState {
 export const useAppStore = create<AppState>()(
   persist(
     (set) => ({
-      colorScheme: 'dark' as AppColorScheme,
+      colorScheme: 'light' as AppColorScheme,
       locale: DEFAULT_LOCALE,
       reducedMotion: false,
       savedSalonIds: [],
@@ -60,6 +60,14 @@ export const useAppStore = create<AppState>()(
     {
       name: 'soliton-app-prefs',
       storage: createJSONStorage(() => secureStorage),
+      // v1: the green-on-white redesign. Earlier builds defaulted to dark, so a saved
+      // 'dark' there was usually not a choice; move everyone to light once. Users can
+      // still pick dark again in Settings.
+      version: 1,
+      migrate: (persisted, version) => {
+        const state = (persisted ?? {}) as Partial<AppState>;
+        return version < 1 ? { ...state, colorScheme: 'light' } : state;
+      },
       partialize: (state) => ({
         colorScheme: state.colorScheme,
         locale: state.locale,

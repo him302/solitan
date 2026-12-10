@@ -5,8 +5,8 @@ import {
   motion,
   contrastRatio,
   BRAND_MAROON,
-  BRAND_PURPLE,
-  BRAND_PURPLE_DARK,
+  BRAND_GREEN,
+  BRAND_GREEN_DARK,
   BRAND_WHITE,
 } from './index';
 import { generateTokensCss } from './css';
@@ -24,9 +24,9 @@ describe('design tokens', () => {
     }
   });
 
-  it('defaults to Soliton Violet', () => {
-    expect(createColorTokens().light.accent).toBe(BRAND_PURPLE);
-    expect(contrastRatio('#FFFFFF', BRAND_PURPLE)).toBeGreaterThanOrEqual(4.5);
+  it('defaults to Soliton Green', () => {
+    expect(createColorTokens().light.accent).toBe(BRAND_GREEN);
+    expect(contrastRatio('#FFFFFF', BRAND_GREEN)).toBeGreaterThanOrEqual(4.5);
     expect(BRAND_MAROON).toBe('#A50000');
     expect(BRAND_WHITE).toBe('#FFFFFF');
   });
@@ -39,11 +39,11 @@ describe('design tokens', () => {
     expect(createColorTokens('#123456', '#654321').dark.accent).toBe('#654321');
   });
 
-  it('lightens the accent for dark mode, because deep violet is unreadable on black', () => {
+  it('lightens the accent for dark mode, because the brand green is too dark on a dark background', () => {
     const { dark } = createColorTokens();
-    expect(dark.accent).toBe(BRAND_PURPLE_DARK);
+    expect(dark.accent).toBe(BRAND_GREEN_DARK);
     // The reason this override exists — guards against anyone "simplifying" it away.
-    expect(contrastRatio(BRAND_PURPLE, dark.bg)).toBeLessThan(4.5);
+    expect(contrastRatio(BRAND_GREEN, dark.bg)).toBeLessThan(4.5);
     expect(contrastRatio(dark.accentInk, dark.accent)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(dark.accent, dark.bg)).toBeGreaterThanOrEqual(4.5);
   });

@@ -18,7 +18,7 @@
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: var(--sl-color-lavender);
+  color: var(--sl-color-brand-strong);
 }
 
 .page-head__title {
@@ -454,7 +454,7 @@
 }
 
 .hours li[data-today='true'] {
-  color: var(--sl-color-lavender);
+  color: var(--sl-color-brand-strong);
   font-weight: 650;
 }
 

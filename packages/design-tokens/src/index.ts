@@ -5,7 +5,7 @@
  *  - React Native (mobile) via the typed theme (see @soliton/ui `createTheme`)
  *  - Web (admin) via generated CSS variables (see `./css`)
  *
- * The brand accent defaults to Soliton Violet (purple on black) and stays a configurable slot, so a
+ * The brand accent defaults to Soliton Green (green on white) and stays a configurable slot, so a
  * white-label deployment can override it without forking the system. Status is conveyed by
  * color + icon + label in components, never color alone.
  */
@@ -19,7 +19,7 @@ export interface SemanticColors {
   readonly ink: string;
   readonly inkSoft: string;
   readonly line: string;
-  /** Primary brand accent. Defaults to {@link BRAND_PURPLE}; overridable per deployment. */
+  /** Primary brand accent. Defaults to {@link BRAND_GREEN}; overridable per deployment. */
   readonly accent: string;
   /** Text/icon color that sits *on* the accent. Scheme-dependent — see {@link createColorTokens}. */
   readonly accentInk: string;
@@ -48,7 +48,16 @@ export const BRAND_PURPLE = '#6D28D9';
 /** Dark-mode violet: 7.2:1 on the near-black background; dark ink sits on it. */
 export const BRAND_PURPLE_DARK = '#A78BFA';
 
-/** Near-black used for the dark (default) background. */
+/**
+ * Soliton Green — the primary brand colour (fresh green on white). White on it is 5.2:1,
+ * so it is safe for filled buttons, icons and text.
+ */
+export const BRAND_GREEN = '#2F7A4F';
+
+/** Dark-mode green: 8.9:1 on the dark background; near-black ink sits on it. */
+export const BRAND_GREEN_DARK = '#5CC48A';
+
+/** Near-black used for the dark background. */
 export const BRAND_BLACK = '#0A0910';
 
 /** Secondary brand color. */
@@ -76,23 +85,25 @@ export const PLACEHOLDER_ACCENT = '#4A4A4A';
  * silent mix of someone else's brand with ours.
  */
 export function createColorTokens(
-  accent: string = BRAND_PURPLE,
-  darkAccent: string = accent === BRAND_PURPLE
-    ? BRAND_PURPLE_DARK
-    : accent === BRAND_MAROON
-      ? BRAND_MAROON_DARK
-      : accent,
+  accent: string = BRAND_GREEN,
+  darkAccent: string = accent === BRAND_GREEN
+    ? BRAND_GREEN_DARK
+    : accent === BRAND_PURPLE
+      ? BRAND_PURPLE_DARK
+      : accent === BRAND_MAROON
+        ? BRAND_MAROON_DARK
+        : accent,
 ): Record<ColorScheme, SemanticColors> {
   return {
     light: {
-      bg: '#FAF8FF',
-      surface: '#FFFFFF',
-      surface2: '#F1EDFA',
-      ink: '#121019',
-      inkSoft: '#5A556A',
-      line: '#E6E0F2',
+      bg: '#FFFFFF',
+      surface: '#F5F7F6',
+      surface2: '#EAF3ED',
+      ink: '#1A1D1B',
+      inkSoft: '#5E6560',
+      line: '#E6EAE7',
       accent,
-      // White on Soliton Violet = 7.1:1.
+      // White on Soliton Green = 5.2:1.
       accentInk: BRAND_WHITE,
       peach: '#FFB59E',
       warmYellow: '#F7C65B',
@@ -102,15 +113,15 @@ export function createColorTokens(
       info: '#1F56C4',
     },
     dark: {
-      bg: BRAND_BLACK,
-      surface: '#15121E',
-      surface2: '#1E1A2A',
-      ink: '#F5F2FF',
-      inkSoft: '#B4ACCB',
-      line: '#2D2840',
+      bg: '#0B0F0D',
+      surface: '#141A17',
+      surface2: '#1B2420',
+      ink: '#F2F6F3',
+      inkSoft: '#A9B5AE',
+      line: '#26302B',
       accent: darkAccent,
-      // Near-black ink on the light violet; white would fail for button labels.
-      accentInk: '#14101F',
+      // Near-black ink on the light green; white would fail for button labels.
+      accentInk: '#0B1410',
       peach: '#E8997F',
       warmYellow: '#E6B34A',
       success: '#55D07E',

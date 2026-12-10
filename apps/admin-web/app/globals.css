@@ -89,7 +89,7 @@ svg {
 
 ::selection {
   background: var(--sl-color-brand);
-  color: var(--sl-color-ink-on-pastel);
+  color: var(--sl-color-on-brand);
 }
 
 .sr-only {

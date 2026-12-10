@@ -1,13 +1,13 @@
-import { BRAND_PURPLE, BRAND_PURPLE_DARK } from '@soliton/design-tokens';
+import { BRAND_GREEN, BRAND_GREEN_DARK } from '@soliton/design-tokens';
 import { createTheme } from './createTheme';
 
 describe('createTheme', () => {
   it('uses Solitan Royal Maroon by default', () => {
-    expect(createTheme({ scheme: 'light' }).colors.accent).toBe(BRAND_PURPLE);
+    expect(createTheme({ scheme: 'light' }).colors.accent).toBe(BRAND_GREEN);
   });
 
   it('uses the lightened maroon in dark mode, where Royal Maroon is unreadable', () => {
-    expect(createTheme({ scheme: 'dark' }).colors.accent).toBe(BRAND_PURPLE_DARK);
+    expect(createTheme({ scheme: 'dark' }).colors.accent).toBe(BRAND_GREEN_DARK);
   });
 
   it('applies a configured brand accent', () => {

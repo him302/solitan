@@ -42,7 +42,7 @@
 
 .btn--primary {
   --btn-bg: var(--sl-color-brand);
-  --btn-ink: var(--sl-color-ink-on-pastel);
+  --btn-ink: var(--sl-color-on-brand);
   --btn-border: transparent;
   box-shadow: var(--sl-shadow-sm);
 }
@@ -145,6 +145,8 @@
 }
 .card--brand {
   background: var(--sl-color-brand);
+  color: var(--sl-color-on-brand);
+  --card-muted: var(--sl-color-on-brand);
 }
 
 .card--pastel :focus-visible {
@@ -400,6 +402,11 @@
 }
 .kpi--brand {
   background: var(--sl-color-brand);
+  color: var(--sl-color-on-brand);
+}
+
+.kpi--brand * {
+  color: inherit;
 }
 
 /* ── Segmented control ──────────────────────────────────────────────────── */
@@ -435,7 +442,7 @@
 
 .seg__btn[aria-pressed='true'] {
   background: var(--sl-color-brand);
-  color: var(--sl-color-ink-on-pastel);
+  color: var(--sl-color-on-brand);
 }
 
 /* ── Dialog ─────────────────────────────────────────────────────────────── */
@@ -1093,7 +1100,7 @@
 .stars {
   display: inline-flex;
   gap: 1px;
-  color: var(--sl-color-butter);
+  color: var(--sl-color-star);
 }
 
 .stars svg {
