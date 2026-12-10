@@ -69,9 +69,18 @@ export type LogoutInput = z.infer<typeof logoutSchema>;
  * Versioned realtime event envelope. `version` will eventually carry the salon's
  * queueVersion (a BIGINT serialized as a string); it accepts number or string now.
  */
+/** The one Socket.IO event name every realtime push uses (server emit = client listen). */
+export const REALTIME_EVENT_NAME = 'realtime:event';
+
 export const realtimeEventSchema = z.object({
   type: z.string(),
   entityId: z.string(),
+  /**
+   * The room the push was sent to. Clients route on this; without it they fall back to
+   * matching entityId against the room id, which misses salon-room pushes about a
+   * complaint, review, payment or appointment (their entityId is not the salon id).
+   */
+  room: z.string().optional(),
   version: z.union([z.number(), z.string()]),
   timestamp: z.string(),
   payload: z.unknown(),
@@ -83,6 +92,8 @@ export interface BuildRealtimeEventInput {
   entityId: string;
   version: number | string;
   payload?: unknown;
+  /** The room this event is being sent to (see realtimeEventSchema.room). */
+  room?: string;
 }
 
 /** Builds a realtime event envelope (adds the timestamp). */
@@ -90,6 +101,7 @@ export function buildRealtimeEvent(input: BuildRealtimeEventInput): RealtimeEven
   return {
     type: input.type,
     entityId: input.entityId,
+    ...(input.room ? { room: input.room } : {}),
     version: input.version,
     timestamp: new Date().toISOString(),
     payload: input.payload ?? null,

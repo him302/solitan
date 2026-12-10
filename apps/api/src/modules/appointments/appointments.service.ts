@@ -8,6 +8,7 @@ import {
 import { Prisma } from '@prisma/client';
 import {
   buildRealtimeEvent,
+  REALTIME_EVENT_NAME,
   entryRoom,
   salonRoom,
   type AppointmentDto,
@@ -533,10 +534,11 @@ export class AppointmentsService {
   private emit(salonId: string, eventType: AppointmentEventType, entityId: string, payload: unknown): void {
     if (!this._io) return;
     try {
-      const event = buildRealtimeEvent({ type: eventType, entityId, version: Date.now(), payload });
-      this._io.to(salonRoom(salonId)).emit('realtime:event', event);
-      if (entityId !== salonId) {
-        this._io.to(entryRoom(entityId)).emit('realtime:event', event);
+      const version = Date.now();
+      const rooms = entityId !== salonId ? [salonRoom(salonId), entryRoom(entityId)] : [salonRoom(salonId)];
+      for (const room of rooms) {
+        const event = buildRealtimeEvent({ type: eventType, entityId, room, version, payload });
+        this._io.to(room).emit(REALTIME_EVENT_NAME, event);
       }
       logger.debug({ eventType, salonId, entityId }, 'appointment event emitted');
     } catch (err) {

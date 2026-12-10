@@ -7,6 +7,7 @@
  */
 import { io, type Socket } from 'socket.io-client';
 import {
+  REALTIME_EVENT_NAME,
   parseRoom,
   realtimeEventSchema,
   type RealtimeEvent,
@@ -16,7 +17,7 @@ import {
 export type ConnectionStatus =
   'idle' | 'connecting' | 'connected' | 'reconnecting' | 'disconnected';
 
-export const REALTIME_EVENT = 'realtime:event';
+export const REALTIME_EVENT = REALTIME_EVENT_NAME;
 export const SNAPSHOT_EVENT = 'snapshot';
 
 /** Minimal socket surface the client depends on (satisfied by a Socket.IO socket). */
@@ -145,7 +146,9 @@ export class RealtimeClient {
     if (!parsed.success) return;
     const event = parsed.data;
     for (const [room, handlers] of this.roomHandlers) {
-      if (parseRoom(room)?.id === event.entityId) {
+      // Route by the room the server addressed; older servers only set entityId.
+      const matches = event.room ? event.room === room : parseRoom(room)?.id === event.entityId;
+      if (matches) {
         for (const handler of handlers) handler(event);
       }
     }

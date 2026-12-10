@@ -8,6 +8,7 @@ import { Prisma } from '@prisma/client';
 import type { EntryState, QueueStatus as PrismaQueueStatus, SalonRole } from '@prisma/client';
 import {
   buildRealtimeEvent,
+  REALTIME_EVENT_NAME,
   entryRoom,
   salonRoom,
   type AddWalkInInput,
@@ -1406,8 +1407,8 @@ export class QueueService {
     payload?: unknown,
   ): void {
     if (!this._io) return;
-    const event = buildRealtimeEvent({ type, entityId, version: version.toString(), payload });
-    this._io.to(room).emit('realtime:event', event);
+    const event = buildRealtimeEvent({ type, entityId, room, version: version.toString(), payload });
+    this._io.to(room).emit(REALTIME_EVENT_NAME, event);
   }
 
   private emitEntryAndSalon(
@@ -1425,8 +1426,9 @@ export class QueueService {
 
   private emitQueueControl(salonId: string, type: QueueEventType): void {
     if (!this._io) return;
-    const event = buildRealtimeEvent({ type, entityId: salonId, version: Date.now() });
-    this._io.to(salonRoom(salonId)).emit('realtime:event', event);
+    const room = salonRoom(salonId);
+    const event = buildRealtimeEvent({ type, entityId: salonId, room, version: Date.now() });
+    this._io.to(room).emit(REALTIME_EVENT_NAME, event);
   }
 }
 

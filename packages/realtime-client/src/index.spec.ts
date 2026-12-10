@@ -1,4 +1,4 @@
-import { buildRealtimeEvent, salonRoom } from '@soliton/api-contract';
+import { buildRealtimeEvent, entryRoom, salonRoom } from '@soliton/api-contract';
 import { RealtimeClient, type SocketLike } from './index';
 
 /** Controllable fake socket implementing SocketLike. */
@@ -81,6 +81,28 @@ describe('RealtimeClient', () => {
       buildRealtimeEvent({ type: 'queue.updated', entityId: 'other', version: 1 }),
     );
     expect(received).toHaveLength(1);
+  });
+
+  it('routes by the addressed room when the server names it', () => {
+    const { client, socket } = makeClient();
+    client.connect();
+    const salon: unknown[] = [];
+    const entry: unknown[] = [];
+    client.subscribe(salonRoom('s1'), (event) => salon.push(event));
+    client.subscribe(entryRoom('a1'), (event) => entry.push(event));
+    // A salon-room push about an appointment: entityId is the appointment, not the salon.
+    socket.fire(
+      'realtime:event',
+      buildRealtimeEvent({ type: 'appointment.started', entityId: 'a1', room: salonRoom('s1'), version: 1 }),
+    );
+    expect(salon).toHaveLength(1);
+    expect(entry).toHaveLength(0);
+    socket.fire(
+      'realtime:event',
+      buildRealtimeEvent({ type: 'appointment.started', entityId: 'a1', room: entryRoom('a1'), version: 1 }),
+    );
+    expect(entry).toHaveLength(1);
+    expect(salon).toHaveLength(1);
   });
 
   it('stops tracking a room on unsubscribe', () => {

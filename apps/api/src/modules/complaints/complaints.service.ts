@@ -6,6 +6,7 @@ import {
 import { Prisma } from '@prisma/client';
 import {
   buildRealtimeEvent,
+  REALTIME_EVENT_NAME,
   salonRoom,
   type AdminUpdateComplaintInput,
   type ComplaintCategory,
@@ -94,8 +95,13 @@ export class ComplaintsService {
 
     if (complaint.salonId) {
       this.io?.to(salonRoom(complaint.salonId)).emit(
-        'event',
-        buildRealtimeEvent({ type: 'complaint:created', entityId: complaint.id, version: 0 }),
+        REALTIME_EVENT_NAME,
+        buildRealtimeEvent({
+          type: 'complaint:created',
+          entityId: complaint.id,
+          room: salonRoom(complaint.salonId),
+          version: 0,
+        }),
       );
     }
 
@@ -180,8 +186,13 @@ export class ComplaintsService {
 
     if (updated.salonId) {
       this.io?.to(salonRoom(updated.salonId)).emit(
-        'event',
-        buildRealtimeEvent({ type: 'complaint:updated', entityId: updated.id, version: 0 }),
+        REALTIME_EVENT_NAME,
+        buildRealtimeEvent({
+          type: 'complaint:updated',
+          entityId: updated.id,
+          room: salonRoom(updated.salonId),
+          version: 0,
+        }),
       );
     }
 

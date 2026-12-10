@@ -8,6 +8,7 @@ import {
 import { Prisma } from '@prisma/client';
 import {
   buildRealtimeEvent,
+  REALTIME_EVENT_NAME,
   salonRoom,
   type AdminModerateReviewInput,
   type CreateReviewInput,
@@ -349,7 +350,8 @@ export class ReviewsService {
 
   private emit(type: ReviewEventType, salonId: string, entityId: string) {
     if (!this.io) return;
-    const event = buildRealtimeEvent({ type, entityId, version: 0 });
-    this.io.to(salonRoom(salonId)).emit('event', event);
+    const room = salonRoom(salonId);
+    const event = buildRealtimeEvent({ type, entityId, room, version: 0 });
+    this.io.to(room).emit(REALTIME_EVENT_NAME, event);
   }
 }

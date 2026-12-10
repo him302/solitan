@@ -8,6 +8,7 @@ import {
 import { Prisma } from '@prisma/client';
 import {
   buildRealtimeEvent,
+  REALTIME_EVENT_NAME,
   salonRoom,
   type CreateMockPaymentInput,
   type PaymentDto,
@@ -226,9 +227,10 @@ export class PaymentsService {
 
   private emit(type: string, payment: PaymentWithRelations) {
     if (!this.io || !payment.salonId) return;
-    this.io.to(salonRoom(payment.salonId)).emit(
-      'event',
-      buildRealtimeEvent({ type, entityId: payment.id, version: 0 }),
+    const room = salonRoom(payment.salonId);
+    this.io.to(room).emit(
+      REALTIME_EVENT_NAME,
+      buildRealtimeEvent({ type, entityId: payment.id, room, version: 0 }),
     );
   }
 }
