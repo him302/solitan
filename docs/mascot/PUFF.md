@@ -65,14 +65,18 @@ packages/mascot/                    platform-neutral, no React
   src/art/palette.ts                palette + variants (color | line | mono)
   src/art/svg.ts                    scene → SVG string (asset export, tests)
   src/states.ts                     16 canonical states + legacy aliases → pose/expression/prop/motion
+  src/machine.ts                    Puff's state machine (pure, clock-injected; see §3a)
   src/messages.ts                   what Puff says, per audience and event (with its trigger)
+  src/messages.hi.ts                the same lines in Hindi (§6)
   src/policy.ts                     anti-nag message policy (pure, clock-injected)
   scripts/generate-assets.mjs       writes assets/puff/** and docs/mascot/puff-design-sheet.html
   assets/puff/                      generated SVGs (see §7)
 packages/ui/src/mascot/             React Native renderer
   PuffArt.tsx                       scene → react-native-svg (optional load, safe fallback)
   Mascot.tsx                        <PuffMascot>, <PuffMessage>, legacy <Mascot>
-  usePuffMessage.ts                 policy-backed message hook (session memory)
+  usePuffMessage.ts                 policy-backed message hook (session memory, localised)
+  usePuffMachine.ts                 runs the state machine for a screen (one settle timer)
+  PuffSettings.tsx                  enabled / quiet / locale for the whole app
 apps/admin-web/app/components/ui/Puff.tsx   DOM SVG renderer + CSS motion
 ```
 
@@ -103,12 +107,63 @@ The motions are `breathe, bounce, wave, look, celebrate, think, point, sleep, sw
 - **No blocking**: the figure has `pointerEvents="none"` on mobile and the SVG is
   decorative or `role="img"` on the web.
 
+### 3a. State machine
+
+`puffTransition(machine, event, now)` is pure and deterministic. Puff shows one of three
+layers, highest first:
+
+1. **Connection**: `offline` or `error`. It supersedes everything, so a failed request
+   never shows a happy Puff. Server updates keep being tracked underneath, and Puff shows the
+   latest one when the connection returns (with a short "back online").
+2. **Reaction**: a short one-off that expires on its own (2.5 to 4 s) and settles back to the
+   situation. A lower-priority reaction never interrupts a higher one. Priority, low to high:
+   moved up, new customer, staff assigned, joined / booked, back online, your turn.
+3. **Situation**: where the user is (waiting, next, being served, empty queue, closed).
+
+| Event                    | Comes from                                       | Puff                                                                                         |
+| ------------------------ | ------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `APP_OPENED`             | Home screen                                      | `welcome`                                                                                    |
+| `SEARCH_STARTED/RESULTS` | Discovery request / response                     | `searching`, then `idle` or `confused`                                                       |
+| `QUEUE_JOINED`           | Join request succeeded (`?joined=1` hand-off)    | celebrate, then `waiting`                                                                    |
+| `QUEUE_UPDATE`           | Queue entry from HTTP poll or realtime push      | waiting / moved up (real drop only, 10 s cooldown) / next / your turn / helping / done / sad |
+| `APPOINTMENT_BOOKED`     | Booking request succeeded (`?booked=1` hand-off) | celebrate once                                                                               |
+| `APPOINTMENT_UPDATE`     | Appointment from HTTP or realtime push           | waiting / helping / done / cancelled                                                         |
+| `OWNER_NEW_ENTRY`        | `queue.entry.joined` push on the salon room      | excited, then back                                                                           |
+| `STAFF_TASK_ASSIGNED`    | the same push, when the customer asked for you   | pointing, then back                                                                          |
+| `OWNER_QUEUE_EMPTY/BUSY` | Salon queue snapshot                             | `sleeping` / `idle`                                                                          |
+| `OWNER_SALON_CLOSED`     | Salon queue snapshot                             | `sleeping`                                                                                   |
+| `CONNECTION_LOST`        | A request failed with no network                 | `offline`                                                                                    |
+| `REQUEST_FAILED`         | A request failed for another reason              | `error`                                                                                      |
+| `CONNECTION_RESTORED`    | The next request succeeded                       | clears the connection layer                                                                  |
+
+Every transition is unit-tested in `machine.spec.ts`.
+
+### 3b. Live server events
+
+The API pushes over Socket.IO (`realtime:event`). Puff only reacts to these, never to a guess:
+
+- Queue entry room: every status change for the customer's entry (already existed).
+- Appointment room (`entry:<appointmentId>`): created, on the way, checked in,
+  **started** (new), completed, no-show, cancelled. Customers may now join the room for
+  their own appointment; before, the room check only knew queue entries.
+- Salon room: `queue.entry.joined` now carries `preferredStaffUserId`, so the requested
+  staff member's phone can say "a customer has been assigned to you". Only salon members can
+  join this room.
+
+### 3c. Switching Puff off
+
+- **Build flag (`ENABLE_MASCOT`)**: set `EXPO_PUBLIC_ENABLE_MASCOT=false` (mobile) or
+  `NEXT_PUBLIC_ENABLE_MASCOT=false` (admin) to ship without Puff. Screens keep their own
+  text; the admin brand mark falls back to a letter.
+- **User controls (mobile Settings)**: "Show Puff" hides Puff completely. "Quiet Puff" keeps
+  Puff still and silent except for essential lines (offline, errors, your turn).
+
 ## 4. Truthfulness and interaction rules
 
 1. Events are emitted only from real data. The trigger for each event is written next to it
    in `messages.ts`.
-2. "Moving up" fires only when the server-reported position actually drops
-   (`apps/customer-mobile/src/utils/queuePuff.ts`, unit-tested).
+2. "Moving up" fires only when the server-reported position actually drops, at most once
+   every 10 seconds (`machine.ts`, unit-tested).
 3. Confirmation and completion lines fire only on server status. There is no payment
    event at all.
 4. Anti-nag policy (`policy.ts`):
@@ -120,19 +175,20 @@ The motions are `breathe, bounce, wave, look, celebrate, think, point, sleep, sw
 
 ## 5. Where Puff appears
 
-| Surface     | Where                                                           | State / line                                                                                  |
-| ----------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Customer    | Home header                                                     | `welcome` + "Hey! I'm Puff…" (once per session, dismissible)                                  |
-| Customer    | Discovery loading / empty / error / offline                     | `searching` / `confused` / `error` / `offline` + their lines                                  |
-| Customer    | Live queue screen                                               | Driven by the server entry: waiting, moving up, almost your turn, your turn (essential), done |
-| Owner/staff | Dashboard                                                       | Time-aware greeting, or `sleeping` + "closed for now" when hours say closed                   |
-| Owner/staff | Queue, nobody waiting                                           | `happy` + "Your queue is clear…"                                                              |
-| Shared RN   | `EmptyState` / `ErrorState`                                     | `searching` / `error`                                                                         |
-| Admin       | Login, dashboard hero, brand mark                               | `welcome`, `idle`                                                                             |
-| Admin       | Empty directory, no pending approvals, empty reviews/complaints | `searching` / `happy`                                                                         |
-| Admin       | Session loading                                                 | `waiting`                                                                                     |
-| Admin       | Page-level errors                                               | `error`                                                                                       |
-| Admin       | Success toasts (approve salon, moderation)                      | small `happy`                                                                                 |
+| Surface     | Where                                                           | State / line                                                                                          |
+| ----------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Customer    | Home header                                                     | `welcome` + "Hey! I'm Puff…" (once per session, dismissible)                                          |
+| Customer    | Discovery loading / empty / error / offline                     | `searching` / `confused` / `error` / `offline` + their lines                                          |
+| Customer    | Live queue screen                                               | Driven by the server entry: joined, waiting, moving up, almost your turn, your turn (essential), done |
+| Customer    | Appointment detail (live)                                       | booked, waiting, service started, done, cancelled                                                     |
+| Owner/staff | Dashboard                                                       | Time-aware greeting, or `sleeping` + "closed for now" when hours say closed                           |
+| Owner/staff | Queue (live)                                                    | new customer, assigned to you, `sleeping` when empty or closed                                        |
+| Shared RN   | `EmptyState` / `ErrorState`                                     | `searching` / `error`                                                                                 |
+| Admin       | Login, dashboard hero, brand mark                               | `welcome`, `idle`                                                                                     |
+| Admin       | Empty directory, no pending approvals, empty reviews/complaints | `searching` / `happy`                                                                                 |
+| Admin       | Session loading                                                 | `waiting`                                                                                             |
+| Admin       | Page-level errors                                               | `error`                                                                                               |
+| Admin       | Success toasts (approve salon, moderation)                      | small `happy`                                                                                         |
 
 The admin uses Puff sparingly: no large mascot on the data screens.
 
@@ -141,6 +197,10 @@ The admin uses Puff sparingly: no large mascot on the data screens.
 The full copy table, with the trigger for each event, is `PUFF_MESSAGES` in
 `packages/mascot/src/messages.ts`. All customer and owner lines are the brief's wording.
 The owner greeting adapts to the time of day (`ownerGreeting`).
+
+Puff speaks the app language. Every line has a Hindi version in `messages.hi.ts`
+(`puffText(event, locale)`); a test fails if one is missing. Anything other than Hindi
+falls back to English.
 
 ## 7. Asset set (generated, deterministic)
 

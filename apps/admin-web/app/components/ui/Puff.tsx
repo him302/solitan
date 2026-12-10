@@ -20,7 +20,17 @@ export interface PuffProps {
   decorative?: boolean;
   /** Hide the state's prop (clock, sparkles...). Defaults to true below 56px. */
   hideProp?: boolean;
+  /** Shown instead of Puff when the mascot is switched off (e.g. the brand mark). */
+  fallback?: ReactNode;
 }
+
+/**
+ * ENABLE_MASCOT feature flag for the admin console (NEXT_PUBLIC_ENABLE_MASCOT). On unless
+ * set to "false"/"0"/"off"/"no"; inlined at build time by Next.
+ */
+export const MASCOT_ENABLED = !['false', '0', 'off', 'no'].includes(
+  (process.env.NEXT_PUBLIC_ENABLE_MASCOT ?? '').trim().toLowerCase(),
+);
 
 const BLINK_EVERY_MS = 4200;
 const BLINK_FOR_MS = 140;
@@ -74,6 +84,7 @@ export function Puff({
   label,
   decorative = false,
   hideProp,
+  fallback = null,
 }: PuffProps) {
   const reducedMotion = usePrefersReducedMotion();
   const view = resolveMascotView(state, { reducedMotion, label, hideProp: hideProp ?? size < 56 });
@@ -102,6 +113,8 @@ export function Puff({
       }),
     [view.pose, view.expression, view.prop, blinking],
   );
+
+  if (!MASCOT_ENABLED) return <>{fallback}</>;
 
   return (
     <svg

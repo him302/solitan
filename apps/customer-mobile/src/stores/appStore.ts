@@ -24,10 +24,16 @@ interface AppState {
    * is what this was) silently forgets every time the screen unmounts.
    */
   savedSalonIds: string[];
+  /** "Show Puff" (the user can hide the mascot entirely). */
+  puffEnabled: boolean;
+  /** "Quiet Puff": still frame, only essential lines. */
+  puffQuiet: boolean;
   setColorScheme: (scheme: AppColorScheme) => void;
   setLocale: (locale: SupportedLocale) => void;
   setReducedMotion: (value: boolean) => void;
   toggleSavedSalon: (salonId: string) => void;
+  setPuffEnabled: (value: boolean) => void;
+  setPuffQuiet: (value: boolean) => void;
 }
 
 export const useAppStore = create<AppState>()(
@@ -37,6 +43,10 @@ export const useAppStore = create<AppState>()(
       locale: DEFAULT_LOCALE,
       reducedMotion: false,
       savedSalonIds: [],
+      puffEnabled: true,
+      puffQuiet: false,
+      setPuffEnabled: (puffEnabled) => set({ puffEnabled }),
+      setPuffQuiet: (puffQuiet) => set({ puffQuiet }),
       setColorScheme: (colorScheme) => set({ colorScheme }),
       setLocale: (locale) => set({ locale }),
       setReducedMotion: (reducedMotion) => set({ reducedMotion }),
@@ -54,6 +64,8 @@ export const useAppStore = create<AppState>()(
         colorScheme: state.colorScheme,
         locale: state.locale,
         savedSalonIds: state.savedSalonIds,
+        puffEnabled: state.puffEnabled,
+        puffQuiet: state.puffQuiet,
       }),
     },
   ),

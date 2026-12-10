@@ -91,7 +91,7 @@ export default function BookingConfirmScreen() {
           </Card>
 
           <Pressable
-            onPress={() => { store.clearSelection(); router.replace(`/queue/${confirmed.id}`); }}
+            onPress={() => { store.clearSelection(); router.replace(`/queue/${confirmed.id}?joined=1`); }}
             accessibilityRole="button"
             style={{ backgroundColor: theme.colors.accent, borderRadius: theme.radius.button, paddingVertical: theme.spacing.s3, paddingHorizontal: theme.spacing.s6, width: '100%', alignItems: 'center', minHeight: theme.minTouchTarget }}
           >

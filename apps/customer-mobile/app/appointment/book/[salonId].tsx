@@ -83,7 +83,7 @@ export default function BookAppointmentScreen() {
         scheduledAt: selectedSlot.startsAt,
         idempotencyKey: `${salonId}-${selectedService.id}-${selectedSlot.startsAt}-${Date.now()}`,
       });
-      router.replace(`/appointment/${appt.id}` as Href);
+      router.replace(`/appointment/${appt.id}?booked=1` as Href);
     } catch (err: unknown) {
       Alert.alert('Booking failed', err instanceof Error ? err.message : 'Please try another slot.');
     }

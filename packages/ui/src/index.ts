@@ -21,6 +21,9 @@ export {
   toPuffState,
   isMascotState,
   ownerGreeting,
+  puffText,
+  type PuffMachineEvent,
+  type PuffFrame,
   type MascotState,
   type MascotSignal,
   type MascotView,
@@ -38,6 +41,13 @@ export {
   type MascotProps,
 } from './mascot/Mascot';
 export { isPuffVectorAvailable } from './mascot/PuffArt';
+export {
+  PuffSettingsProvider,
+  usePuffSettings,
+  DEFAULT_PUFF_SETTINGS,
+  type PuffSettings,
+} from './mascot/PuffSettings';
+export { usePuffMachine, type PuffMachineHandle } from './mascot/usePuffMachine';
 export {
   usePuffMessage,
   resetPuffMessageSession,

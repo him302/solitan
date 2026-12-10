@@ -38,6 +38,19 @@ function resolveApiBaseUrl(): string {
   return `http://localhost:${API_PORT}`;
 }
 
+/**
+ * ENABLE_MASCOT feature flag (EXPO_PUBLIC_ENABLE_MASCOT). On by default; set it to
+ * "false" or "0" to ship a build without Puff. Screens keep their own text either way.
+ */
+export function parseFlag(value: string | undefined, fallback: boolean): boolean {
+  const v = value?.trim().toLowerCase();
+  if (!v) return fallback;
+  if (['false', '0', 'off', 'no'].includes(v)) return false;
+  if (['true', '1', 'on', 'yes'].includes(v)) return true;
+  return fallback;
+}
+
 export const env = {
   apiBaseUrl: resolveApiBaseUrl(),
+  enableMascot: parseFlag(process.env.EXPO_PUBLIC_ENABLE_MASCOT, true),
 } as const;

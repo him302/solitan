@@ -61,3 +61,31 @@ describe('Puff message policy', () => {
     expect(decidePuffMessage(s, 'customer.token_called', 1).show).toBe(true);
   });
 });
+
+describe('Puff localisation', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { PUFF_EVENTS, puffText, ownerGreeting, toPuffLocale } = require('./messages');
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { PUFF_MESSAGES_HI } = require('./messages.hi');
+
+  it('has a Hindi line for every event', () => {
+    for (const event of PUFF_EVENTS) {
+      expect(typeof PUFF_MESSAGES_HI[event]).toBe('string');
+      expect(PUFF_MESSAGES_HI[event].length).toBeGreaterThan(0);
+      expect(puffText(event, 'hi')).toBe(PUFF_MESSAGES_HI[event]);
+    }
+    expect(Object.keys(PUFF_MESSAGES_HI).sort()).toEqual([...PUFF_EVENTS].sort());
+  });
+
+  it('falls back to English for unknown locales', () => {
+    expect(toPuffLocale('hi-IN')).toBe('hi');
+    expect(toPuffLocale('fr')).toBe('en');
+    expect(toPuffLocale(undefined)).toBe('en');
+    expect(puffText('customer.waiting', 'ta')).toBe('Relax! Your turn is getting closer.');
+  });
+
+  it('greets owners in Hindi by time of day', () => {
+    expect(ownerGreeting(9, 'hi')).toContain('सुप्रभात');
+    expect(ownerGreeting(20, 'en')).toBe("Good evening! Let's make today productive.");
+  });
+});

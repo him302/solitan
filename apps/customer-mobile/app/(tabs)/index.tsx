@@ -17,7 +17,7 @@ import { useDiscovery } from '../../src/hooks/useDiscovery';
 import { useLocation } from '../../src/hooks/useLocation';
 import { useAppStore } from '../../src/stores/appStore';
 import { formatDistanceMeters } from '../../src/services/location.service';
-import { PuffMascot, PUFF_MESSAGES, usePuffMessage } from '@soliton/ui';
+import { PuffMascot, puffText, usePuffMessage, usePuffSettings } from '@soliton/ui';
 import { ApiError } from '@soliton/api-client';
 import { P } from '../../src/theme/palette';
 
@@ -206,6 +206,7 @@ export default function DiscoverScreen() {
 
   const showLoading = isLoading || locLoading;
   // Puff greets once per session (policy-limited, dismissible); never while loading/erroring.
+  const { locale: puffLocale } = usePuffSettings();
   const welcome = usePuffMessage(!showLoading && !isError ? 'customer.welcome' : null);
 
   return (
@@ -307,7 +308,7 @@ export default function DiscoverScreen() {
           showLoading ? (
             <View style={styles.emptyState}>
               <PuffMascot state="searching" size="medium" />
-              <Text style={styles.emptyBody}>{PUFF_MESSAGES['customer.searching'].text}</Text>
+              <Text style={styles.emptyBody}>{puffText('customer.searching', puffLocale)}</Text>
               <ActivityIndicator size="small" color={P.accent} />
             </View>
           ) : isError ? (
@@ -315,7 +316,7 @@ export default function DiscoverScreen() {
               <PuffMascot state={offline ? 'offline' : 'error'} size="medium" />
               <Text style={styles.emptyTitle}>{offline ? "You're offline" : "Couldn't load salons"}</Text>
               <Text style={styles.emptyBody}>
-                {PUFF_MESSAGES[offline ? 'customer.offline' : 'customer.error'].text}
+                {puffText(offline ? 'customer.offline' : 'customer.error', puffLocale)}
               </Text>
               <Pressable
                 onPress={() => void refetch()}
@@ -329,7 +330,7 @@ export default function DiscoverScreen() {
             <View style={styles.emptyState}>
               <PuffMascot state="confused" size="medium" />
               <Text style={styles.emptyTitle}>No salons found</Text>
-              <Text style={styles.emptyBody}>{PUFF_MESSAGES['customer.no_results'].text}</Text>
+              <Text style={styles.emptyBody}>{puffText('customer.no_results', puffLocale)}</Text>
             </View>
           )
         }

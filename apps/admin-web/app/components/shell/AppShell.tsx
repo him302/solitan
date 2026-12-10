@@ -34,7 +34,7 @@ function Brand({ className }: { className?: string }) {
       aria-label="Soliton Admin, go to dashboard"
     >
       <span className="brand__mark">
-        <Puff size={34} decorative state="idle" />
+        <Puff size={34} decorative state="idle" fallback={<span aria-hidden="true">S</span>} />
       </span>
       <span className="brand__text">
         <span className="brand__name">Soliton</span>

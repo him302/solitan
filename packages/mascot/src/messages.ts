@@ -1,4 +1,5 @@
 import type { PuffState } from './states';
+import { PUFF_MESSAGES_HI } from './messages.hi';
 
 /**
  * What Puff says, per audience and application event. Copy lives here so every
@@ -9,7 +10,7 @@ import type { PuffState } from './states';
  * - Confirmation / completion events fire only after the backend has confirmed them.
  * - There is no payment-success event: Puff never announces a payment outcome.
  */
-export type PuffAudience = 'customer' | 'owner' | 'admin';
+export type PuffAudience = 'customer' | 'owner' | 'staff' | 'admin';
 
 export interface PuffMessageSpec {
   audience: PuffAudience;
@@ -100,6 +101,27 @@ export const PUFF_MESSAGES = {
     essential: false,
     trigger: 'Server status is completed',
   },
+  'customer.service_started': {
+    audience: 'customer',
+    state: 'helping',
+    text: 'Your service has started. Sit back and enjoy!',
+    essential: false,
+    trigger: 'Server status is serving/in_service after check-in',
+  },
+  'customer.appointment_cancelled': {
+    audience: 'customer',
+    state: 'sad',
+    text: "That one's cancelled. We'll find you another time!",
+    essential: false,
+    trigger: 'Server status is cancelled',
+  },
+  'customer.back_online': {
+    audience: 'customer',
+    state: 'happy',
+    text: "You're back online. Everything is up to date.",
+    essential: false,
+    trigger: 'A request succeeded after the device was offline',
+  },
   'customer.error': {
     audience: 'customer',
     state: 'error',
@@ -149,6 +171,13 @@ export const PUFF_MESSAGES = {
     text: 'Another happy customer!',
     essential: false,
     trigger: 'Complete-service request succeeded',
+  },
+  'staff.task_assigned': {
+    audience: 'staff',
+    state: 'pointing',
+    text: 'A customer has been assigned to you.',
+    essential: false,
+    trigger: 'Server pushed a queue entry assigned to this staff member',
   },
   'owner.salon_closed': {
     audience: 'owner',
@@ -223,8 +252,24 @@ export function puffMessage(event: PuffEvent): PuffMessageSpec {
   return PUFF_MESSAGES[event];
 }
 
+/** Languages Puff speaks. Anything else falls back to English. */
+export type PuffLocale = 'en' | 'hi';
+
+export function toPuffLocale(locale: string | null | undefined): PuffLocale {
+  return locale?.toLowerCase().startsWith('hi') ? 'hi' : 'en';
+}
+
+/** Puff's line for an event in the given language. */
+export function puffText(event: PuffEvent, locale: string | null | undefined = 'en'): string {
+  return toPuffLocale(locale) === 'hi' ? PUFF_MESSAGES_HI[event] : PUFF_MESSAGES[event].text;
+}
+
 /** Time-aware owner greeting ("Good morning/afternoon/evening! ..."). */
-export function ownerGreeting(hour: number): string {
+export function ownerGreeting(hour: number, locale: string | null | undefined = 'en'): string {
+  if (toPuffLocale(locale) === 'hi') {
+    const part = hour < 12 ? 'सुप्रभात' : hour < 17 ? 'नमस्ते' : 'शुभ संध्या';
+    return `${part}! आज का दिन बढ़िया बनाते हैं।`;
+  }
   const part = hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening';
   return `Good ${part}! Let's make today productive.`;
 }

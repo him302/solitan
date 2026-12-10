@@ -10,7 +10,8 @@ import { describeQueueChange, presentLocalNotification } from '../notifications/
 let cachedClient: RealtimeClient | null = null;
 let cachedToken: string | null = null;
 
-async function getClient(): Promise<RealtimeClient> {
+/** Shared realtime client (one socket per access token). */
+export async function getClient(): Promise<RealtimeClient> {
   const token = await tokenStorage.getAccessToken();
   // Recreate if the token changed (e.g. after refresh).
   if (cachedClient && cachedToken === token) return cachedClient;

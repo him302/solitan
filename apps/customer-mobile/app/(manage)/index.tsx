@@ -11,6 +11,7 @@ import {
   PuffMascot,
   ownerGreeting,
   usePuffMessage,
+  usePuffSettings,
 } from '@soliton/ui';
 import { useMySalon } from '../../src/hooks/useMySalon';
 import { useSalonOverview } from '../../src/hooks/useReporting';
@@ -35,6 +36,7 @@ export default function DashboardScreen() {
 
   // Puff: a once-per-session greeting, or a sleepy note when the salon's hours say closed.
   const closed = salon?.openState === 'closed';
+  const { locale: puffLocale } = usePuffSettings();
   const puffLine = usePuffMessage(salon ? (closed ? 'owner.salon_closed' : 'owner.dashboard_welcome') : null);
 
   if (isLoading) return <LoadingState label="Loading…" />;
@@ -74,7 +76,7 @@ export default function DashboardScreen() {
             size={72}
             layout="row"
             message={
-              puffLine.message.state === 'welcome' ? ownerGreeting(new Date().getHours()) : puffLine.message.text
+              puffLine.message.state === 'welcome' ? ownerGreeting(new Date().getHours(), puffLocale) : puffLine.message.text
             }
             onDismissMessage={puffLine.dismiss}
           />

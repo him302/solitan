@@ -39,10 +39,17 @@ export class PrismaEntryAccess implements EntryAccess {
   constructor(private readonly prisma: PrismaService) {}
 
   async canAccess(user: RealtimeUser, entryId: string): Promise<boolean> {
-    const entry = await this.prisma.queueEntry.findUnique({
-      where: { id: entryId },
-      select: { customerId: true, salonId: true },
-    });
+    // An entry room carries either a queue entry's or an appointment's events (both are
+    // published to entryRoom(id)); the same ownership rule applies to each.
+    const entry =
+      (await this.prisma.queueEntry.findUnique({
+        where: { id: entryId },
+        select: { customerId: true, salonId: true },
+      })) ??
+      (await this.prisma.appointment.findUnique({
+        where: { id: entryId },
+        select: { customerId: true, salonId: true },
+      }));
     if (!entry) return false;
     if (user.role === 'customer') return entry.customerId === user.id;
     const membership = await this.prisma.salonStaff.findFirst({

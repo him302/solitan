@@ -5,9 +5,13 @@
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
-import { useTheme, Card, LoadingState, Status } from '@soliton/ui';
+import { useTheme, Card, LoadingState, Status, PuffMascot, usePuffMachine, usePuffMessage } from '@soliton/ui';
+import { entryRoom } from '@soliton/api-contract';
 import type { AppointmentDto, AppointmentStatus } from '@soliton/api-contract';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useRef } from 'react';
+import { useRealtimeRoom } from '../../src/hooks/useRealtimeRoom';
+import { usePuffConnection } from '../../src/hooks/usePuffConnection';
 import { api } from '../../src/api';
 import { APPOINTMENTS_KEY, useCancelAppointment, useCheckIn, useOnWay } from '../../src/hooks/useAppointments';
 import { useReviewForAppointment } from '../../src/hooks/useReviews';
@@ -80,12 +84,19 @@ function ArrivalBanner({ appt }: { appt: AppointmentDto }) {
 }
 
 export default function AppointmentDetailScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, booked } = useLocalSearchParams<{ id: string; booked?: string }>();
+  const queryClient = useQueryClient();
   const router = useRouter();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
 
-  const { data: appt, isLoading } = useQuery<AppointmentDto | null>({
+  const {
+    data: appt,
+    isLoading,
+    error: apptError,
+    dataUpdatedAt,
+    errorUpdatedAt,
+  } = useQuery<AppointmentDto | null>({
     queryKey: [APPOINTMENTS_KEY, id],
     queryFn: () => (id ? api.appointments.get(id) : null),
     enabled: !!id,
@@ -97,6 +108,28 @@ export default function AppointmentDetailScreen() {
   const checkInMutation = useCheckIn();
   const cancelMutation = useCancelAppointment();
   const { data: existingReview } = useReviewForAppointment(appt?.id ?? null);
+
+  // Live updates: the salon's check-in / start / complete pushes refresh the appointment
+  // straight away instead of waiting for the next poll.
+  useRealtimeRoom(id ? entryRoom(id) : null, () => {
+    void queryClient.invalidateQueries({ queryKey: [APPOINTMENTS_KEY, id] });
+  });
+
+  // Puff follows the server's appointment status; it celebrates only a fresh booking.
+  const puff = usePuffMachine({ state: 'waiting', event: null });
+  const { send: sendPuff } = puff;
+  useEffect(() => {
+    if (appt?.status) sendPuff({ type: 'APPOINTMENT_UPDATE', status: appt.status });
+  }, [appt?.status, sendPuff]);
+  const celebrated = useRef(false);
+  useEffect(() => {
+    if (booked === '1' && appt && !celebrated.current) {
+      celebrated.current = true;
+      sendPuff({ type: 'APPOINTMENT_BOOKED' });
+    }
+  }, [booked, appt, sendPuff]);
+  usePuffConnection(sendPuff, { error: apptError, dataUpdatedAt, errorUpdatedAt });
+  const puffLine = usePuffMessage(puff.frame.event);
 
   if (isLoading || !appt) return <LoadingState label="Loading appointment…" />;
 
@@ -141,6 +174,16 @@ export default function AppointmentDetailScreen() {
       </View>
 
       <ScrollView contentContainerStyle={s.content}>
+        <View style={{ marginBottom: theme.spacing.s4 }}>
+          <PuffMascot
+            state={puff.frame.state}
+            size={64}
+            layout="row"
+            message={puffLine.message?.text}
+            onDismissMessage={puffLine.dismiss}
+          />
+        </View>
+
         <ArrivalBanner appt={appt} />
 
         <Card style={{ marginBottom: theme.spacing.s4 }}>

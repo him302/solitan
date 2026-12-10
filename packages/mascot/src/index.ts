@@ -24,11 +24,32 @@ export {
 
 export { MASCOT_SIGNALS, mascotStateForSignal, type MascotSignal } from './mapping';
 
+export { PUFF_MESSAGES_HI } from './messages.hi';
+
+export {
+  INITIAL_PUFF_MACHINE,
+  PUFF_MOVED_UP_COOLDOWN_MS,
+  PUFF_PRIORITY,
+  PUFF_REACTION_MS,
+  createPuffMachine,
+  puffFrame,
+  puffSettlesIn,
+  puffTransition,
+  type PuffFrame,
+  type PuffMachine,
+  type PuffMachineEvent,
+  type PuffMachineEventType,
+  type PuffQueueSnapshot,
+} from './machine';
+
 export {
   PUFF_MESSAGES,
   PUFF_EVENTS,
   puffMessage,
+  puffText,
+  toPuffLocale,
   ownerGreeting,
+  type PuffLocale,
   type PuffAudience,
   type PuffEvent,
   type PuffMessageSpec,

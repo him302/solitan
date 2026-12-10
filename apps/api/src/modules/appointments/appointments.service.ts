@@ -487,6 +487,7 @@ export class AppointmentsService {
       select: appointmentSelect,
     });
 
+    this.emit(appt.salonId, 'appointment.started', id, { appointmentId: id });
     return toDto(updated as ApptWithRelations);
   }
 
@@ -533,9 +534,9 @@ export class AppointmentsService {
     if (!this._io) return;
     try {
       const event = buildRealtimeEvent({ type: eventType, entityId, version: Date.now(), payload });
-      this._io.to(salonRoom(salonId)).emit('event', event);
+      this._io.to(salonRoom(salonId)).emit('realtime:event', event);
       if (entityId !== salonId) {
-        this._io.to(entryRoom(entityId)).emit('event', event);
+        this._io.to(entryRoom(entityId)).emit('realtime:event', event);
       }
       logger.debug({ eventType, salonId, entityId }, 'appointment event emitted');
     } catch (err) {

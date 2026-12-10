@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useTheme, Card, LoadingState, ErrorState, PuffMascot, usePuffMessage } from '@soliton/ui';
-import { queuePuff } from '../../src/utils/queuePuff';
+import { useTheme, Card, LoadingState, ErrorState, PuffMascot, usePuffMachine, usePuffMessage } from '@soliton/ui';
+import { usePuffConnection } from '../../src/hooks/usePuffConnection';
 import type { QueueEntryDto, SalonAnnouncementDto } from '@soliton/api-contract';
 import { useBooking, useCancelBooking, BOOKINGS_KEY } from '../../src/hooks/useBookings';
 import { useEntryRealtime } from '../../src/hooks/useEntryRealtime';
@@ -131,7 +131,7 @@ function LateSheet({
 
 /** Live queue tracking screen — real-time updates via Socket.IO with HTTP polling fallback. */
 export default function QueueTrackScreen() {
-  const { bookingId } = useLocalSearchParams<{ bookingId: string }>();
+  const { bookingId, joined } = useLocalSearchParams<{ bookingId: string; joined?: string }>();
   const theme = useTheme();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -143,7 +143,14 @@ export default function QueueTrackScreen() {
   const [travelMode, setTravelMode] = useState<TravelMode>('walk');
 
   // HTTP baseline — polls every 8s for resilience when Socket.IO is unavailable.
-  const { data: httpEntry, isLoading, isError } = useBooking(bookingId ?? null);
+  const {
+    data: httpEntry,
+    isLoading,
+    isError,
+    error: bookingError,
+    dataUpdatedAt: bookingUpdatedAt,
+    errorUpdatedAt: bookingErrorAt,
+  } = useBooking(bookingId ?? null);
 
   // Local state that merges HTTP data with Socket.IO push updates.
   const [liveEntry, setLiveEntry] = useState<QueueEntryDto | null>(null);
@@ -167,14 +174,31 @@ export default function QueueTrackScreen() {
   const { location } = useLocation();
   const { data: salonDetail } = useSalonDetail(entry?.salonId ?? '', location ?? undefined);
 
-  // Puff reacts to the server's entry only. The previous position is the last value the
-  // server reported, so "moving up" never fires from a client-side guess.
-  const lastAhead = useRef<number | null>(null);
-  const puff = entry ? queuePuff(entry, lastAhead.current) : null;
+  // Puff's state machine is fed only server-confirmed data: the join response (via the
+  // ?joined=1 hand-off from the confirm screen), HTTP polls and realtime pushes.
+  const puffMachine = usePuffMachine({ state: 'waiting', event: null });
+  const { send: sendPuff } = puffMachine;
+  const celebratedJoin = useRef(false);
   useEffect(() => {
-    if (entry?.status === 'waiting') lastAhead.current = entry.queuePositionAhead;
-  }, [entry?.status, entry?.queuePositionAhead]);
-  const puffLine = usePuffMessage(puff?.event ?? null);
+    if (joined === '1' && !celebratedJoin.current) {
+      celebratedJoin.current = true;
+      sendPuff({ type: 'QUEUE_JOINED' });
+    }
+  }, [joined, sendPuff]);
+  useEffect(() => {
+    if (!entry) return;
+    sendPuff({
+      type: 'QUEUE_UPDATE',
+      entry: { status: entry.status, queuePositionAhead: entry.queuePositionAhead, arrivedAt: entry.arrivedAt },
+    });
+  }, [entry?.status, entry?.queuePositionAhead, entry?.arrivedAt, sendPuff]);
+  usePuffConnection(sendPuff, {
+    error: bookingError,
+    dataUpdatedAt: bookingUpdatedAt,
+    errorUpdatedAt: bookingErrorAt,
+  });
+  const puffFrame = puffMachine.frame;
+  const puffLine = usePuffMessage(puffFrame.event);
 
   if (isLoading && !entry) return <LoadingState label="Loading…" />;
   if ((isError && !entry) || (!isLoading && !entry)) {
@@ -265,9 +289,9 @@ export default function QueueTrackScreen() {
               <Text style={{ color: P.onAccent, fontWeight: '600', fontSize: theme.type.label.size }}>{statusLabel}</Text>
             </View>
 
-            {puff && (
+            {(
               <PuffMascot
-                state={puffLine.message?.state ?? puff.state}
+                state={puffFrame.state}
                 size={72}
                 layout="row"
                 message={puffLine.message?.text}

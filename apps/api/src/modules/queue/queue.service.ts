@@ -86,7 +86,7 @@ const entrySelect = {
   },
   service: { select: { name: true, priceCents: true, estimatedMinutes: true } },
   chair: { select: { label: true } },
-  preferredStaff: { select: { user: { select: { name: true } } } },
+  preferredStaff: { select: { userId: true, user: { select: { name: true } } } },
 } as const;
 
 type EntryWithRelations = Prisma.QueueEntryGetPayload<{ select: typeof entrySelect }>;
@@ -268,6 +268,9 @@ export class QueueService {
     this.emit(salonRoom(salonId), 'queue.entry.joined', salonId, entry.queue.queueVersion, {
       entryId: entry.id,
       tokenNumber: entry.tokenNumber,
+      // Lets the requested staff member's app say "a customer has been assigned to you".
+      // Only salon members can join this room, and it is their own user id.
+      preferredStaffUserId: entry.preferredStaff?.userId ?? null,
     });
     this.emit(entryRoom(entry.id), 'queue.entry.joined', entry.id, entry.queue.queueVersion, dto);
 
@@ -1416,6 +1419,7 @@ export class QueueService {
     this.emit(salonRoom(entry.salonId), type, entry.salonId, entry.queue.queueVersion, {
       entryId: entry.id,
       tokenNumber: entry.tokenNumber,
+      preferredStaffUserId: entry.preferredStaff?.userId ?? null,
     });
   }
 

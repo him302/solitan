@@ -105,6 +105,7 @@ export type AppointmentEventType =
   | 'appointment.confirmed'
   | 'appointment.cancelled'
   | 'appointment.checked_in'
+  | 'appointment.started'
   | 'appointment.no_show'
   | 'appointment.completed'
   | 'appointment.customer_on_way';

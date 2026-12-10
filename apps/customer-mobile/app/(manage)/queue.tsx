@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { salonRoom } from '@soliton/api-contract';
 import {
   Alert,
   Pressable,
@@ -9,10 +11,14 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useTheme, Card, Status, LoadingState, ErrorState, PuffMascot, PUFF_MESSAGES } from '@soliton/ui';
+import { useTheme, Card, Status, LoadingState, ErrorState, PuffMascot, usePuffMachine, usePuffMessage } from '@soliton/ui';
+import { useRealtimeRoom } from '../../src/hooks/useRealtimeRoom';
+import { useAuthStore } from '../../src/auth/authStore';
+import { ownerPuffEvent } from '../../src/utils/ownerPuff';
 import type { EntryState, StaffEntryRow } from '@soliton/api-contract';
 import { useMySalon } from '../../src/hooks/useMySalon';
 import {
+  QUEUE_KEY,
   useSalonQueue,
   useNotifyEntry,
   useCheckInEntry,
@@ -101,6 +107,27 @@ export default function QueueScreen() {
   const { data: services = [] } = useSalonServices(salonId);
   const activeServices = services.filter((svc) => svc.active);
   const _setNoShowPol  = useSetNoShowPolicy(salonId);
+
+  // Live salon feed: refresh the queue at once and let Puff react to new customers.
+  const queryClient = useQueryClient();
+  const myUserId = useAuthStore((s) => s.user?.id);
+  const puff = usePuffMachine({ state: 'idle', event: null });
+  const { send: sendPuff } = puff;
+  useRealtimeRoom(salonId ? salonRoom(salonId) : null, (event) => {
+    void queryClient.invalidateQueries({ queryKey: [QUEUE_KEY, salonId] });
+    const puffEvent = ownerPuffEvent(event, myUserId);
+    if (puffEvent) sendPuff(puffEvent);
+  });
+  // Situation from the server snapshot: closed, empty or busy.
+  const waitingCount = queue
+    ? queue.entries.filter((e) => ['waiting', 'notified', 'checked_in'].includes(e.entryState)).length
+    : null;
+  const closedNow = queue?.status === 'closed';
+  useEffect(() => {
+    if (waitingCount === null) return;
+    sendPuff({ type: closedNow ? 'OWNER_SALON_CLOSED' : waitingCount === 0 ? 'OWNER_QUEUE_EMPTY' : 'OWNER_QUEUE_BUSY' });
+  }, [waitingCount, closedNow, sendPuff]);
+  const puffLine = usePuffMessage(puff.frame.event);
 
   const isLoading = salonLoading || (queueLoading && !queue);
 
@@ -520,10 +547,15 @@ export default function QueueScreen() {
       {searchText.trim().length === 0 && (
         <View style={{ gap: theme.spacing.s2 }}>
           <Text style={{ fontSize: theme.type.section.size, fontWeight: theme.type.section.weight, color: theme.colors.ink }}>Waiting</Text>
+          <PuffMascot
+            state={puff.frame.state}
+            size={56}
+            layout="row"
+            message={puffLine.message?.text}
+            onDismissMessage={puffLine.dismiss}
+          />
           {waiting.length === 0 ? (
             <Card style={{ alignItems: 'center' }}>
-              <PuffMascot state="happy" size={72} />
-              <Text style={{ color: theme.colors.ink, textAlign: 'center' }}>{PUFF_MESSAGES['owner.queue_empty'].text}</Text>
               <Text style={{ color: theme.colors.inkSoft, fontSize: theme.type.caption.size, textAlign: 'center', marginTop: theme.spacing.s1 }}>
                 Customers will appear here when they join.
               </Text>

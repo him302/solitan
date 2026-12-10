@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { usePuffSettings } from './PuffSettings';
 import {
   decidePuffMessage,
   INITIAL_PUFF_POLICY_STATE,
   PUFF_MESSAGES,
+  puffText,
   recordPuffDismissed,
   recordPuffShown,
   type PuffEvent,
@@ -19,7 +21,7 @@ export function resetPuffMessageSession(): void {
 }
 
 export interface PuffMessageHandle {
-  /** The message to show now, or null when the policy holds it back. */
+  /** The message to show now (text in the app language), or null when held back. */
   message: PuffMessageSpec | null;
   /** Dismiss handler (undefined for essential messages, which cannot be dismissed). */
   dismiss: (() => void) | undefined;
@@ -30,7 +32,13 @@ export interface PuffMessageHandle {
  * (rate-limited, dismissible, essential events always shown). Pass `null` when no event
  * applies. Only pass events that the data on screen has actually confirmed.
  */
-export function usePuffMessage(event: PuffEvent | null): PuffMessageHandle {
+export function usePuffMessage(input: PuffEvent | null): PuffMessageHandle {
+  const settings = usePuffSettings();
+  // Puff switched off: silent. Quiet Puff: only essential lines (offline, errors).
+  const event =
+    !input || !settings.enabled || (settings.quiet && !PUFF_MESSAGES[input].essential)
+      ? null
+      : input;
   const [shown, setShown] = useState<PuffEvent | null>(null);
 
   useEffect(() => {
@@ -54,6 +62,9 @@ export function usePuffMessage(event: PuffEvent | null): PuffMessageHandle {
     setShown(null);
   }, [shown]);
 
-  const message = shown ? PUFF_MESSAGES[shown] : null;
+  const message = useMemo<PuffMessageSpec | null>(
+    () => (shown ? { ...PUFF_MESSAGES[shown], text: puffText(shown, settings.locale) } : null),
+    [shown, settings.locale],
+  );
   return { message, dismiss: message && !message.essential ? dismiss : undefined };
 }

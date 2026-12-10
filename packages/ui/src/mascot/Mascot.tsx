@@ -9,6 +9,7 @@ import {
 } from '@soliton/mascot';
 import { useTheme } from '../theme/ThemeProvider';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { usePuffSettings } from './PuffSettings';
 import { PuffArt } from './PuffArt';
 
 export const PUFF_SIZES = { small: 48, medium: 96, large: 160 } as const;
@@ -71,11 +72,12 @@ export function PuffMascot({
   hideProp,
 }: PuffMascotProps) {
   const theme = useTheme();
+  const settings = usePuffSettings();
   const systemReducedMotion = useReducedMotion();
   const px = typeof size === 'number' ? size : PUFF_SIZES[size];
   const view = resolveMascotView(state, {
     reducedMotion: reducedMotion ?? systemReducedMotion,
-    quietMode,
+    quietMode: quietMode || settings.quiet,
     label: accessibilityLabel,
     hideProp: hideProp ?? px < 56,
   });
@@ -156,6 +158,9 @@ export function PuffMascot({
               }),
             },
           ];
+
+  // ENABLE_MASCOT off, or the user chose to hide Puff (after all hooks have run).
+  if (!settings.enabled) return null;
 
   const figure = (
     <Animated.View

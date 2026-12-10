@@ -54,3 +54,24 @@ describe('env.apiBaseUrl', () => {
     expect(load({ hostUri: '192.168.0.107:8081', dev: false })).toBe('http://localhost:3000');
   });
 });
+
+describe('ENABLE_MASCOT flag', () => {
+  const loadParse = () => {
+    jest.resetModules();
+    jest.doMock('expo-constants', () => ({ __esModule: true, default: { expoConfig: {} } }), { virtual: true });
+    jest.doMock('react-native', () => ({ Platform: { OS: 'ios' } }), { virtual: true });
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    return (require('./env') as typeof import('./env')).parseFlag;
+  };
+
+  it('is on unless explicitly switched off', () => {
+    const parseFlag = loadParse();
+    expect(parseFlag(undefined, true)).toBe(true);
+    expect(parseFlag('', true)).toBe(true);
+    expect(parseFlag('false', true)).toBe(false);
+    expect(parseFlag(' 0 ', true)).toBe(false);
+    expect(parseFlag('OFF', true)).toBe(false);
+    expect(parseFlag('true', false)).toBe(true);
+    expect(parseFlag('maybe', true)).toBe(true);
+  });
+});
